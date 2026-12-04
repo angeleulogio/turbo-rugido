@@ -8,7 +8,7 @@ static V3 raw[RAW_MAX];
 static int nraw;
 
 static const char *NAMES[TRACK_COUNT] = { "CIRCUITO OCHO", "FORTALEZA AZUL", "VALLE DEL TUNEL", "BURGOS", "MONTE FUJI", "CASTELLOLI", "SUPEROVALO", "COSTA ALTA", "PARQUE TUCAN",
-    "DESIERTO SONORA", "SELVA MAYA", "LOS VOLCANES", "CAMPOS DE AGAVE", "BAJA CALIFORNIA", "CUMBRES NEVADAS", "PARQUE FUNDIDORA", "VILLA OLIMPICA", "PARQUE ACUATICO", "EL SEMINARIO", "ISLA DEL SOL", "ESPINAZO", "CAMPOS DEL TREN", "BOSQUE DENSO", "SANTIAGO", "LAGO PESCADORES", "PARQUE LAGO", "RIO LA SILLA", "PLAZA PLUTARCO", "LAGO CANTERA", "SAN AGUSTIN", "EL JABALI", "LAGO FUNDIDORA", "CABO DE HORNOS", "NINOS HEROES", "SAN MIGUEL ALLENDE", "CIUDAD VIOLETA", "VALLE NEVADO", "COMPLEJO QUIMICO", "PATZCUARO", "CIUDAD DESIERTO", "CIRCUITO RETRO", "MORELIA", "PLANETA ESMERALDA", "COLINA NAVIDENA", "MONTANAS CAPSULA", "TOUGE MIYAGI", "ISLA DRAGON" };
+    "DESIERTO SONORA", "SELVA MAYA", "LOS VOLCANES", "CAMPOS DE AGAVE", "BAJA CALIFORNIA", "CUMBRES NEVADAS", "PARQUE FUNDIDORA", "VILLA OLIMPICA", "PARQUE ACUATICO", "EL SEMINARIO", "ISLA DEL SOL", "ESPINAZO", "CAMPOS DEL TREN", "BOSQUE DENSO", "SANTIAGO", "LAGO PESCADORES", "PARQUE LAGO", "RIO LA SILLA", "PLAZA PLUTARCO", "LAGO CANTERA", "SAN AGUSTIN", "EL JABALI", "LAGO FUNDIDORA", "CABO DE HORNOS", "NINOS HEROES", "SAN MIGUEL ALLENDE", "CIUDAD VIOLETA", "VALLE NEVADO", "COMPLEJO QUIMICO", "PATZCUARO", "CIUDAD DESIERTO", "CIRCUITO RETRO", "MORELIA", "PLANETA ESMERALDA", "COLINA NAVIDENA", "MONTANAS CAPSULA", "TOUGE MIYAGI", "ISLA DRAGON", "MIRADOR NOCTURNO" };
 
 const char *track_name(int id) { return (id >= 0 && id < TRACK_COUNT) ? NAMES[id] : "?"; }
 
@@ -1777,6 +1777,181 @@ static const float DRAGON_CP[][3] = {
     {116, 142, 12.1},
     {138, 140, 12.8},
     {160, 138, 13.5}
+};
+
+/* Mirador Nocturno: dibujo del jugador; sale hacia el noreste por el puente atirantado */
+static const float NOCHE_CP[][3] = {
+    {88, 510, 33.9},
+    {104, 495, 34.1},
+    {121, 481, 34.2},
+    {137, 466, 34.3},
+    {154, 452, 34.5},
+    {171, 437, 34.7},
+    {187, 423, 35.0},
+    {204, 408, 35.3},
+    {221, 394, 35.5},
+    {238, 380, 35.8},
+    {254, 366, 36.1},
+    {271, 351, 36.4},
+    {288, 337, 36.6},
+    {305, 323, 36.9},
+    {322, 308, 37.1},
+    {338, 294, 37.2},
+    {355, 280, 37.3},
+    {372, 265, 37.5},
+    {389, 251, 37.6},
+    {406, 237, 37.9},
+    {422, 222, 38.3},
+    {435, 205, 38.9},
+    {446, 185, 39.5},
+    {451, 164, 40.3},
+    {453, 142, 41.1},
+    {453, 120, 41.9},
+    {453, 98, 42.8},
+    {452, 76, 43.7},
+    {452, 54, 44.5},
+    {451, 32, 45.3},
+    {451, 9, 45.9},
+    {451, -13, 46.5},
+    {450, -35, 47.0},
+    {450, -57, 47.3},
+    {450, -79, 47.6},
+    {448, -101, 47.9},
+    {442, -122, 48.4},
+    {432, -142, 49.1},
+    {419, -159, 49.9},
+    {404, -175, 51.0},
+    {387, -189, 52.3},
+    {370, -203, 53.6},
+    {353, -217, 55.0},
+    {336, -231, 56.5},
+    {318, -245, 57.9},
+    {301, -259, 59.3},
+    {285, -274, 60.6},
+    {271, -291, 61.7},
+    {259, -309, 62.7},
+    {249, -329, 63.5},
+    {241, -350, 64.1},
+    {235, -371, 64.4},
+    {228, -392, 64.7},
+    {217, -411, 65.0},
+    {203, -428, 65.4},
+    {187, -443, 65.9},
+    {169, -456, 66.6},
+    {150, -466, 67.3},
+    {130, -475, 68.1},
+    {110, -485, 69.0},
+    {92, -498, 69.8},
+    {75, -512, 70.7},
+    {61, -529, 71.5},
+    {50, -548, 72.3},
+    {42, -569, 73.0},
+    {36, -590, 73.6},
+    {26, -610, 74.1},
+    {12, -627, 74.4},
+    {-5, -640, 74.6},
+    {-26, -647, 74.5},
+    {-48, -650, 74.2},
+    {-70, -652, 73.8},
+    {-92, -654, 73.1},
+    {-114, -656, 72.2},
+    {-136, -658, 71.3},
+    {-158, -660, 70.2},
+    {-180, -662, 69.1},
+    {-202, -661, 67.9},
+    {-223, -655, 66.8},
+    {-237, -639, 65.7},
+    {-238, -617, 64.6},
+    {-237, -595, 63.7},
+    {-236, -573, 62.8},
+    {-234, -551, 62.2},
+    {-233, -529, 61.7},
+    {-229, -507, 61.3},
+    {-221, -487, 61.0},
+    {-210, -468, 60.6},
+    {-196, -450, 60.0},
+    {-181, -434, 59.1},
+    {-166, -419, 58.1},
+    {-150, -403, 56.9},
+    {-134, -387, 55.6},
+    {-119, -372, 54.2},
+    {-103, -356, 52.8},
+    {-88, -341, 51.3},
+    {-73, -324, 49.9},
+    {-61, -305, 48.6},
+    {-52, -285, 47.4},
+    {-48, -264, 46.3},
+    {-48, -242, 45.5},
+    {-49, -220, 44.9},
+    {-50, -198, 44.4},
+    {-51, -176, 44.1},
+    {-52, -153, 43.6},
+    {-53, -131, 43.0},
+    {-54, -109, 42.2},
+    {-55, -87, 41.2},
+    {-56, -65, 40.1},
+    {-60, -44, 38.8},
+    {-69, -24, 37.4},
+    {-84, -8, 35.9},
+    {-102, 5, 34.5},
+    {-121, 16, 33.1},
+    {-140, 28, 31.7},
+    {-159, 40, 30.5},
+    {-178, 51, 29.4},
+    {-196, 63, 28.6},
+    {-215, 74, 27.9},
+    {-234, 86, 27.5},
+    {-253, 98, 27.2},
+    {-271, 109, 26.9},
+    {-290, 121, 26.6},
+    {-309, 132, 26.1},
+    {-328, 144, 25.5},
+    {-346, 155, 24.8},
+    {-365, 167, 24.0},
+    {-384, 179, 23.2},
+    {-403, 190, 22.3},
+    {-421, 203, 21.4},
+    {-434, 220, 20.6},
+    {-439, 241, 19.8},
+    {-436, 263, 19.1},
+    {-429, 284, 18.4},
+    {-423, 306, 17.9},
+    {-417, 327, 17.5},
+    {-411, 348, 17.2},
+    {-405, 369, 17.2},
+    {-399, 390, 17.2},
+    {-393, 411, 17.4},
+    {-387, 433, 17.7},
+    {-380, 454, 18.1},
+    {-374, 475, 18.6},
+    {-368, 496, 19.1},
+    {-362, 517, 19.6},
+    {-356, 539, 20.2},
+    {-350, 560, 20.8},
+    {-344, 581, 21.3},
+    {-337, 602, 21.9},
+    {-330, 623, 22.4},
+    {-317, 640, 22.8},
+    {-298, 652, 23.2},
+    {-277, 657, 23.5},
+    {-255, 659, 23.7},
+    {-233, 660, 23.8},
+    {-211, 661, 24.1},
+    {-189, 662, 24.4},
+    {-167, 663, 24.8},
+    {-145, 664, 25.4},
+    {-123, 664, 26.1},
+    {-101, 660, 26.8},
+    {-81, 652, 27.7},
+    {-62, 641, 28.5},
+    {-45, 626, 29.4},
+    {-29, 612, 30.2},
+    {-12, 597, 31.1},
+    {5, 582, 31.8},
+    {21, 568, 32.5},
+    {38, 553, 33.0},
+    {54, 539, 33.5},
+    {71, 524, 33.8}
 };
 
 /* Cabo de Hornos: vuelta a la isla por encima de los acantilados, subiendo al cerro y bajando al mar (x, z, altura) */
@@ -4660,6 +4835,27 @@ static float isla_dragon_h(const Track *tr, float x, float z, float d) {
     return g;
 }
 
+/* Mirador Nocturno: el circuito corre por la ladera de un cerro sobre la ciudad. Adentro sube el cerro
+   (muros de contencion), afuera la ladera baja hasta el valle con las luces de la ciudad, y una barranca
+   cruza bajo la recta diagonal, donde va el puente atirantado */
+#define NOCHE_VALLE (-45.0f)
+#define NOCHE_RIO 2.0f
+static const float NOCHE_BA[2] = {112.1f, 342.2f}, NOCHE_BB[2] = {771.8f, 1106.6f};
+static float noche_barranca(float x, float z) {
+    float ax = NOCHE_BB[0] - NOCHE_BA[0], az = NOCHE_BB[1] - NOCHE_BA[1];
+    float u = clampf(((x - NOCHE_BA[0]) * ax + (z - NOCHE_BA[1]) * az) / (ax * ax + az * az), 0, 1);
+    float dx = x - NOCHE_BA[0] - ax * u, dz = z - NOCHE_BA[1] - az * u, s = sqrtf(dx * dx + dz * dz);
+    return NOCHE_RIO - u * 30.0f + fmaxf(0, s - 40.0f) * 0.75f;   /* el lecho baja hacia el valle */
+}
+static float noche_h(const Track *tr, float x, float z, float d) {
+    float g = cap_idw(tr, x, z), r;
+    if (inside_loop(tr, x, z)) g += 30.0f * smooth01((d - 10.0f) / 75.0f) * (0.75f + 0.25f * sinf(x * 0.02f) * cosf(z * 0.017f));
+    else g -= 60.0f * smooth01((d - 25.0f) / 260.0f);
+    g += 2.0f * sinf(x * 0.05f) * cosf(z * 0.043f) * smooth01((d - 15.0f) / 30.0f);
+    r = sqrtf((x - tr->center.x) * (x - tr->center.x) + (z - tr->center.z) * (z - tr->center.z));
+    return lerpf(g, NOCHE_VALLE, smooth01((r - (tr->extent + 200.0f)) / 220.0f));
+}
+
 static float terrain_h(const Track *tr, float x, float z) {
     int ni;
     float d = min_dist_xz(tr, v3(x, 0, z), &ni);
@@ -4677,6 +4873,11 @@ static float terrain_h(const Track *tr, float x, float z) {
     if (tr->terrain == 10) return lerpf(ty, cap_h(tr, x, z, d), smooth01((d - tr->wall - 3.0f) / 30.0f));
     if (tr->terrain == 11) return lerpf(ty, sugo_h(tr, x, z, d), smooth01((d - tr->wall - 3.0f) / 30.0f));
     if (tr->terrain == 12) return lerpf(ty, isla_dragon_h(tr, x, z, d), smooth01((d - tr->wall - 3.0f) / 30.0f));
+    if (tr->terrain == 13) {   /* el cerro sube pegado al muro (corte con muro de contencion); la barranca pasa bajo el puente */
+        float g = noche_h(tr, x, z, d);
+        float h = lerpf(ty, g, smooth01((d - tr->wall - (g > ty ? 2.5f : 3.0f)) / (g > ty ? 10.0f : 30.0f)));
+        return fminf(h, noche_barranca(x, z));
+    }
     if (tr->terrain == 5) {
         /* Cabo de Hornos: adentro cerros de hasta 34 m sobre el camino; afuera una franja de tundra
            y luego el acantilado que cae al mar (nivel 0) */
@@ -4712,6 +4913,11 @@ static Col (*g_terreno_col)(float x, float z, int alt) = NULL;
 static Col terrain_col(const Track *tr, float h, int alt) {
     float t;
     if (tr->terrain == 9) return alt ? col(240, 244, 252) : col(230, 236, 248);   /* todo nieve */
+    if (tr->terrain == 13) {   /* de noche: monte oscuro, lecho seco de la barranca y el valle */
+        if (h < 4.0f && h > -20.0f) return alt ? col(64, 60, 56) : col(58, 54, 50);
+        if (h < -30.0f) return alt ? col(34, 36, 42) : col(30, 32, 38);
+        return alt ? col(34, 52, 38) : col(30, 46, 34);
+    }
     if (tr->terrain == 12) {   /* pasto tropical; arena junto al mar */
         if (h < 0.2f) return alt ? col(196, 180, 130) : col(188, 172, 124);
         if (h < 2.2f) return alt ? col(236, 220, 164) : col(228, 212, 156);
@@ -4787,7 +4993,8 @@ static void build_world_terrain(Track *tr) {
                             : ((tr->terrain == 7 || tr->terrain == 8 || tr->terrain == 9) && dc > tr->wall + 12.0f + T * 0.75f) ? (tr->terrain == 9 ? 3 : 4)
                             : (tr->terrain == 10 && dc > tr->wall + 30.0f + T * 0.75f && cap_borde(x0 + T * 0.5f, z0 + T * 0.5f) > 70.0f + T * 0.71f) ? 5
                             : (tr->terrain == 11) ? ((dc > tr->wall + 50.0f + T * 0.75f) ? 4 : 8)
-                            : (tr->terrain == 12) ? ((dc > tr->wall + 30.0f + T * 0.75f) ? 5 : 8) : ((tr->terrain == 6 || tr->terrain == 9) ? 7 : 10);
+                            : (tr->terrain == 12) ? ((dc > tr->wall + 30.0f + T * 0.75f) ? 5 : 8)
+                            : (tr->terrain == 13) ? ((dc > tr->wall + 40.0f + T * 0.75f) ? 4 : 8) : ((tr->terrain == 6 || tr->terrain == 9) ? 7 : 10);
                 float hs[21][21];
                 int a, b;
                 float st = T / K;
@@ -10605,6 +10812,226 @@ static void scenery_dragon(Track *tr) {
     }
 }
 
+/* ---------- Mirador Nocturno: ciudad de noche en la ladera, puente atirantado y torres altas ---------- */
+
+/* viga recta de seccion cuadrada entre dos puntos (pilon y tirantes del puente) */
+static void viga(Mesh *m, V3 a, V3 b, float w, Col c) {
+    V3 d = vnorm(vsub(b, a)), u = fabsf(d.y) < 0.9f ? v3(0, 1, 0) : v3(1, 0, 0);
+    V3 e1 = vnorm(vcross(d, u)), e2 = vcross(e1, d);
+    V3 o[4];
+    int k;
+    o[0] = vadd(vscale(e1, w), vscale(e2, w)); o[1] = vadd(vscale(e1, -w), vscale(e2, w));
+    o[2] = vadd(vscale(e1, -w), vscale(e2, -w)); o[3] = vadd(vscale(e1, w), vscale(e2, -w));
+    for (k = 0; k < 4; k++) {
+        V3 p0 = vadd(a, o[k]), p1 = vadd(a, o[(k + 1) % 4]), q0 = vadd(b, o[k]), q1 = vadd(b, o[(k + 1) % 4]);
+        mesh_quad(m, p0, p1, q1, q0, c);
+    }
+}
+
+/* torre de departamentos moderna de noche: marco de concreto claro, ventanas calidas y luz roja arriba */
+static void torre_mty(Mesh *m, Rng *rg, V3 c, float hw, float hd, float h, int obra) {
+    Col marco = col(150, 146, 140), oscuro = col(34, 34, 42), techo = col(90, 88, 86);
+    Col calida = (rng_u(rg) & 1) ? col(255, 196, 110) : col(250, 220, 150);
+    float y, paso = 3.6f;
+    int k;
+    if (!obra) mesh_box(m, v3(c.x - hw, c.y, c.z - hd), v3(c.x + hw, c.y + h, c.z + hd), oscuro, techo);
+    /* columnas del marco en las esquinas y al centro de cada cara */
+    for (k = 0; k < 9; k++) {
+        float fx = (k % 3) - 1.0f, fz = (k / 3) - 1.0f;
+        if (k == 4) continue;
+        mesh_box(m, v3(c.x + fx * hw - 0.6f, c.y, c.z + fz * hd - 0.6f), v3(c.x + fx * hw + 0.6f, c.y + h, c.z + fz * hd + 0.6f), marco, marco);
+    }
+    for (y = c.y + 4.0f; y < c.y + h - 2.0f; y += paso) {
+        if (obra) {   /* edificio en obra: solo losas */
+            mesh_box(m, v3(c.x - hw, y, c.z - hd), v3(c.x + hw, y + 0.4f, c.z + hd), marco, marco);
+            continue;
+        }
+        if (rng_u(rg) % 3 == 0) continue;   /* pisos apagados */
+        {   /* franja de ventanas encendidas en una o dos caras */
+            float x0 = c.x - hw * rng_range(rg, 0.2f, 0.9f), x1 = c.x + hw * rng_range(rg, 0.2f, 0.9f);
+            mesh_quad_flat(m, v3(x0, y, c.z + hd + 0.05f), v3(x1, y, c.z + hd + 0.05f), v3(x1, y + 1.6f, c.z + hd + 0.05f), v3(x0, y + 1.6f, c.z + hd + 0.05f), calida);
+            mesh_quad_flat(m, v3(x0, y, c.z - hd - 0.05f), v3(x1, y, c.z - hd - 0.05f), v3(x1, y + 1.6f, c.z - hd - 0.05f), v3(x0, y + 1.6f, c.z - hd - 0.05f), calida);
+            if (rng_u(rg) & 1) {
+                float z0 = c.z - hd * 0.7f, z1 = c.z + hd * 0.7f;
+                mesh_quad_flat(m, v3(c.x + hw + 0.05f, y, z0), v3(c.x + hw + 0.05f, y, z1), v3(c.x + hw + 0.05f, y + 1.6f, z1), v3(c.x + hw + 0.05f, y + 1.6f, z0), calida);
+                mesh_quad_flat(m, v3(c.x - hw - 0.05f, y, z0), v3(c.x - hw - 0.05f, y, z1), v3(c.x - hw - 0.05f, y + 1.6f, z1), v3(c.x - hw - 0.05f, y + 1.6f, z0), calida);
+            }
+        }
+    }
+    mesh_box(m, v3(c.x - 0.5f, c.y + h, c.z - 0.5f), v3(c.x + 0.5f, c.y + h + 1.0f, c.z + 0.5f), col(255, 40, 40), col(255, 40, 40));   /* luz roja de aviso */
+}
+
+/* grua torre de obra con su pluma y su luz */
+static void grua_torre(Mesh *m, V3 b, float h, float ang) {
+    Col azul = col(40, 70, 140);
+    V3 d = v3(cosf(ang), 0, sinf(ang)), top = vadd(b, v3(0, h, 0));
+    viga(m, b, top, 0.9f, azul);
+    viga(m, vsub(top, vscale(d, 12)), vadd(top, vscale(d, 45)), 0.6f, azul);
+    mesh_box(m, vadd(top, v3(-12 * d.x - 2, -3, -12 * d.z - 2)), vadd(top, v3(-12 * d.x + 2, 0, -12 * d.z + 2)), col(150, 150, 150), col(150, 150, 150));   /* contrapeso */
+    mesh_box(m, vadd(top, v3(-1, 1, -1)), vadd(top, v3(1, 3, 1)), col(230, 230, 240), col(255, 255, 230));   /* reflector */
+}
+
+/* antena de telefonia: torre de celosia con paneles */
+static void antena_cel(Mesh *m, V3 b, float h) {
+    Col gris = col(120, 122, 128);
+    int k;
+    viga(m, b, vadd(b, v3(0, h, 0)), 0.7f, gris);
+    for (k = 0; k < 3; k++) {
+        float a = k * 2.094f;
+        mesh_box(m, vadd(b, v3(cosf(a) * 1.4f - 0.3f, h - 6, sinf(a) * 1.4f - 0.3f)), vadd(b, v3(cosf(a) * 1.4f + 0.3f, h - 2, sinf(a) * 1.4f + 0.3f)), col(220, 220, 224), col(220, 220, 224));
+        mesh_box(m, vadd(b, v3(cosf(a) * 1.4f - 0.3f, h - 14, sinf(a) * 1.4f - 0.3f)), vadd(b, v3(cosf(a) * 1.4f + 0.3f, h - 10, sinf(a) * 1.4f + 0.3f)), col(220, 220, 224), col(220, 220, 224));
+    }
+    mesh_box(m, vadd(b, v3(-0.4f, h, -0.4f)), vadd(b, v3(0.4f, h + 1, 0.4f)), col(255, 40, 40), col(255, 40, 40));
+}
+
+static void cielo_noche(Track *tr) {
+    Mesh *m = &tr->world;
+    Rng rg = {4701};
+    int k;
+    V3 c = tr->center;
+    float R = 6000.0f;
+    for (k = 0; k < 24; k++) {   /* el valle de la ciudad */
+        float a0 = 2 * (float)M_PI * k / 24, a1 = 2 * (float)M_PI * (k + 1) / 24;
+        mesh_tri_flat(m, v3(c.x, NOCHE_VALLE - 0.2f, c.z), v3(c.x + cosf(a1) * R, NOCHE_VALLE - 0.2f, c.z + sinf(a1) * R), v3(c.x + cosf(a0) * R, NOCHE_VALLE - 0.2f, c.z + sinf(a0) * R), col(26, 28, 34));
+    }
+    for (k = 0; k < 1100; k++) {   /* alfombra de luces de la ciudad */
+        static const Col LU[4] = {{255, 214, 140, 255}, {255, 240, 210, 255}, {255, 170, 90, 255}, {200, 220, 255, 255}};
+        float a = rng_range(&rg, 0, 6.283f), d = tr->extent + rng_range(&rg, 300, 2600), w = rng_range(&rg, 2.0f, 5.0f);
+        V3 q = v3(c.x + cosf(a) * d, NOCHE_VALLE + 0.1f, c.z + sinf(a) * d);
+        mesh_quad_flat(m, v3(q.x - w, q.y, q.z - w), v3(q.x + w, q.y, q.z - w), v3(q.x + w, q.y, q.z + w), v3(q.x - w, q.y, q.z + w), LU[k % 4]);
+    }
+    for (k = 0; k < 70; k++) {   /* torres lejanas del valle */
+        float a = rng_range(&rg, 0, 6.283f), d = tr->extent + rng_range(&rg, 500, 1800);
+        V3 q = v3(c.x + cosf(a) * d, NOCHE_VALLE, c.z + sinf(a) * d);
+        float hw = rng_range(&rg, 10, 18), h = rng_range(&rg, 50, 150);
+        mesh_box(m, v3(q.x - hw, q.y, q.z - hw), v3(q.x + hw, q.y + h, q.z + hw), col(36, 36, 46), col(60, 58, 60));
+        mesh_box(m, v3(q.x - hw - 0.2f, q.y + h * 0.3f, q.z - hw - 0.2f), v3(q.x + hw + 0.2f, q.y + h * 0.3f + 2.5f, q.z + hw + 0.2f), col(255, 200, 120), col(36, 36, 46));
+        mesh_box(m, v3(q.x - hw - 0.2f, q.y + h * 0.65f, q.z - hw - 0.2f), v3(q.x + hw + 0.2f, q.y + h * 0.65f + 2.5f, q.z + hw + 0.2f), col(255, 226, 170), col(36, 36, 46));
+        mesh_box(m, v3(q.x - 0.6f, q.y + h, q.z - 0.6f), v3(q.x + 0.6f, q.y + h + 1.2f, q.z + 0.6f), col(255, 40, 40), col(255, 40, 40));
+    }
+    for (k = 0; k < 18; k++) {   /* sierra oscura alrededor del valle */
+        float a = 2 * (float)M_PI * k / 18 + rng_range(&rg, -0.08f, 0.08f), d = tr->extent + rng_range(&rg, 2600, 3200);
+        mesh_cone(m, v3(c.x + cosf(a) * d, NOCHE_VALLE, c.z + sinf(a) * d), rng_range(&rg, 500, 800), rng_range(&rg, 500, 900), 6, (k & 1) ? col(22, 26, 34) : col(28, 32, 42));
+    }
+    {   /* un cerro de silla al oriente: dos cumbres unidas */
+        V3 b = v3(c.x + tr->extent + 2400, NOCHE_VALLE, c.z + 300);
+        mesh_cone(m, vadd(b, v3(0, 0, -380)), 700, 1050, 7, col(26, 30, 40));
+        mesh_cone(m, vadd(b, v3(0, 0, 380)), 700, 980, 7, col(26, 30, 40));
+        mesh_cone(m, b, 650, 760, 7, col(24, 28, 38));
+    }
+}
+
+static void scenery_noche(Track *tr) {
+    Rng rg = {4703};
+    int i, t, k, ib = -1;
+    float bmax = 0;
+    /* muros de contencion de concreto donde el cerro queda por encima del camino */
+    for (i = 0; i < tr->n; i += 2) {
+        int j = (i + 2) % tr->n, sd;
+        if (tr->bridge[i]) continue;
+        for (sd = -1; sd <= 1; sd += 2) {
+            V3 a = at(tr, i, sd * (tr->wall + 0.55f), 0), b = at(tr, j, sd * (tr->wall + 0.55f), 0);
+            V3 ga = at(tr, i, sd * (tr->wall + 2.5f), 0), gb = at(tr, j, sd * (tr->wall + 2.5f), 0);
+            float ha = suelo_y(tr, ga.x, ga.z), hb = suelo_y(tr, gb.x, gb.z);
+            if (ha < a.y + 2.0f && hb < b.y + 2.0f) continue;
+            ha = fmaxf(ha, a.y + 1.0f) + 0.4f; hb = fmaxf(hb, b.y + 1.0f) + 0.4f;
+            mesh_quad(chunk_mesh(tr, i), a, b, v3(b.x, hb, b.z), v3(a.x, ha, a.z), ((i / 6) & 1) ? col(148, 144, 136) : col(138, 134, 126));
+        }
+    }
+    /* el punto mas alto sobre la barranca: ahi va el pilon del puente */
+    for (i = 0; i < tr->n; i++) if (tr->bridge[i]) {
+        float dh = tr->p[i].y - noche_barranca(tr->p[i].x, tr->p[i].z);
+        if (dh > bmax) { bmax = dh; ib = i; }
+    }
+    if (ib >= 0) {
+        V3 rr = tr->r[ib], ff = vnorm(v3(tr->t[ib].x, 0, tr->t[ib].z));
+        float so = (rr.x * (tr->p[ib].x - tr->center.x) + rr.z * (tr->p[ib].z - tr->center.z)) > 0 ? 1.0f : -1.0f;   /* lado de afuera */
+        V3 base = at(tr, ib, so * (tr->wall + 4.0f), -1.0f), top;
+        Mesh *m = chunk_mesh(tr, ib);
+        Col blanco = col(236, 236, 240), cable = col(214, 216, 224), concreto = col(150, 146, 140);
+        V3 bed = base;
+        bed.y = noche_barranca(base.x, base.z) - 1.0f;
+        mesh_obox(m, bed, rr, ff, 4.0f, 4.0f, base.y - bed.y, concreto, concreto);   /* pedestal del pilon */
+        top = vadd(base, vadd(vscale(rr, so * 14.0f), vadd(vscale(ff, -22.0f), v3(0, 95.0f, 0))));   /* pilon inclinado hacia afuera y atras */
+        viga(m, base, top, 1.6f, blanco);
+        viga(m, vadd(base, v3(0, -1, 0)), vlerp(base, top, 0.12f), 2.4f, blanco);
+        mesh_box(m, vadd(top, v3(-0.5f, 0, -0.5f)), vadd(top, v3(0.5f, 1.2f, 0.5f)), col(255, 40, 40), col(255, 40, 40));
+        /* tirantes en abanico hasta la orilla de afuera del tablero */
+        for (k = -9; k <= 9; k++) {
+            int ic = (ib + k * 4 + tr->n) % tr->n;
+            V3 anc = at(tr, ic, so * (tr->wall + 0.35f), 1.0f), from = vlerp(base, top, 0.55f + 0.45f * (1.0f - fabsf((float)k) / 10.0f));
+            if (!tr->bridge[ic] && abs(k) > 2) continue;
+            viga(m, from, anc, 0.12f, cable);
+        }
+        /* tirantes de retenida hacia atras, anclados en tierra */
+        for (k = 0; k < 5; k++) {
+            V3 anc = vadd(base, vadd(vscale(rr, so * (30.0f + k * 4.0f)), vscale(ff, -40.0f + k * 3.0f)));
+            anc.y = suelo_y(tr, anc.x, anc.z) + 0.5f;
+            viga(m, vlerp(base, top, 0.7f + k * 0.06f), anc, 0.14f, cable);
+        }
+        /* pilas bajo el tablero */
+        for (i = 0; i < tr->n; i += 10) if (tr->bridge[i] && abs(i - ib) > 4) {
+            V3 b2 = tr->p[i];
+            float yb = noche_barranca(b2.x, b2.z) - 1.0f;
+            if (tr->p[i].y - yb < 4.0f) continue;
+            b2.y = yb;
+            mesh_obox(chunk_mesh(tr, i), b2, tr->r[i], v3(tr->t[i].x, 0, tr->t[i].z), 3.5f, 1.4f, tr->p[i].y - 0.9f - yb, concreto, concreto);
+        }
+    }
+    lamp_posts(tr, 14);
+    /* torres altas de departamentos, pegadas a la pista pero sin tocarla */
+    for (t = 0, k = 0; t < 4000 && k < 22; t++) {
+        V3 q = v3(tr->center.x + rng_range(&rg, -1, 1) * (tr->extent + 260), 0, tr->center.z + rng_range(&rg, -1, 1) * (tr->extent + 260));
+        float hw = rng_range(&rg, 9, 15), hd = rng_range(&rg, 8, 13), d = min_dist_xz(tr, q, NULL), yb, h;
+        int a, b;
+        if (d < tr->wall + 12.0f + fmaxf(hw, hd) * 1.42f || d > tr->wall + 220.0f) continue;
+        if (noche_barranca(q.x, q.z) < suelo_y(tr, q.x, q.z) + 0.5f && noche_barranca(q.x, q.z) < 20.0f) continue;   /* no en la barranca */
+        yb = 1e9f;
+        for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) yb = fminf(yb, suelo_y(tr, q.x + a * hw, q.z + b * hd));
+        q.y = yb - 0.5f;
+        h = rng_range(&rg, 60, 150);
+        torre_mty(near_chunk(tr, q), &rg, q, hw, hd, h, k == 3);
+        if (k == 3) grua_torre(near_chunk(tr, q), v3(q.x + hw + 4, q.y, q.z), h + 25, rng_range(&rg, 0, 6.28f));
+        k++;
+    }
+    /* antena de telefonia en lo alto del cerro */
+    {
+        V3 best = tr->center;
+        float bh = -1e9f;
+        for (t = 0; t < 400; t++) {
+            V3 q = v3(tr->center.x + rng_range(&rg, -1, 1) * tr->extent, 0, tr->center.z + rng_range(&rg, -1, 1) * tr->extent);
+            float h;
+            if (!inside_loop(tr, q.x, q.z) || min_dist_xz(tr, q, NULL) < tr->wall + 15.0f) continue;
+            h = suelo_y(tr, q.x, q.z);
+            if (h > bh) { bh = h; best = q; }
+        }
+        best.y = bh - 0.3f;
+        antena_cel(near_chunk(tr, best), best, 38.0f);
+    }
+    /* espectacular iluminado sobre la ladera */
+    for (t = 0; t < 300; t++) {
+        V3 q = v3(tr->center.x + rng_range(&rg, -1, 1) * (tr->extent + 60), 0, tr->center.z + rng_range(&rg, -1, 1) * (tr->extent + 60));
+        float d = min_dist_xz(tr, q, NULL);
+        V3 f, r;
+        if (d < tr->wall + 18.0f || d > tr->wall + 40.0f || inside_loop(tr, q.x, q.z)) continue;
+        q.y = suelo_y(tr, q.x, q.z) - 0.3f;
+        f = vnorm(v3(tr->center.x - q.x, 0, tr->center.z - q.z)); r = v3(-f.z, 0, f.x);
+        viga(near_chunk(tr, q), q, vadd(q, v3(0, 10, 0)), 0.4f, col(90, 90, 96));
+        mesh_obox(near_chunk(tr, q), vadd(q, v3(0, 10, 0)), r, f, 7.0f, 0.3f, 5.0f, col(250, 250, 255), col(80, 80, 90));
+        break;
+    }
+    /* arboles y vegetacion en el cerro y sobre los muros */
+    for (t = 0, k = 0; t < 9000 && k < 170; t++) {
+        V3 q = v3(tr->center.x + rng_range(&rg, -1, 1) * (tr->extent + 160), 0, tr->center.z + rng_range(&rg, -1, 1) * (tr->extent + 160));
+        float d = min_dist_xz(tr, q, NULL);
+        if (d < tr->wall + 4.0f) continue;
+        q.y = suelo_y(tr, q.x, q.z) - 0.3f;
+        if (q.y < NOCHE_RIO + 1.0f && noche_barranca(q.x, q.z) < 10.0f) continue;
+        tree_round(near_chunk(tr, q), q, rng_range(&rg, 0.9f, 1.6f));
+        k++;
+    }
+}
+
 /* ---------- construccion principal ---------- */
 
 void track_build_centerline(Track *tr, int id) {
@@ -10659,6 +11086,7 @@ void track_build_centerline(Track *tr, int id) {
     case TRACK_CAPSULA: raw_from_controls(CAPSULA_CP, sizeof(CAPSULA_CP) / sizeof(CAPSULA_CP[0])); tr->hw = 8.0f; break;
     case TRACK_SUGO: raw_from_controls(SUGO_CP, sizeof(SUGO_CP) / sizeof(SUGO_CP[0])); tr->hw = 7.5f; break;
     case TRACK_DRAGON: raw_from_controls(DRAGON_CP, sizeof(DRAGON_CP) / sizeof(DRAGON_CP[0])); tr->hw = 8.0f; break;
+    case TRACK_NOCHE: raw_from_controls(NOCHE_CP, sizeof(NOCHE_CP) / sizeof(NOCHE_CP[0])); tr->hw = 7.5f; break;
     default: raw_from_controls(VALLE_CP, sizeof(VALLE_CP) / sizeof(VALLE_CP[0])); tr->hw = 7.5f; break;
     }
     tr->wall = tr->hw + 1.7f;
@@ -10666,7 +11094,7 @@ void track_build_centerline(Track *tr, int id) {
     /* peralte: solo en las pistas que lo tienen. Sube el lado de afuera de cada curva:
        mucho en las curvas rapidas, menos en las horquillas lentas */
     for (i = 0; i < tr->n; i++) tr->bank[i] = 0;
-    if (id == TRACK_JABALI || id == TRACK_LAGOFUND || id == TRACK_CANTERA || id == TRACK_OVALO || id == TRACK_TUCAN || id == TRACK_PARQUELAGO || id == TRACK_NINOS || id == TRACK_NEVADO || id == TRACK_PATZ || id == TRACK_NAVIDAD || id == TRACK_CAPSULA || id == TRACK_SUGO || id == TRACK_DRAGON) {
+    if (id == TRACK_JABALI || id == TRACK_LAGOFUND || id == TRACK_CANTERA || id == TRACK_OVALO || id == TRACK_TUCAN || id == TRACK_PARQUELAGO || id == TRACK_NINOS || id == TRACK_NEVADO || id == TRACK_PATZ || id == TRACK_NAVIDAD || id == TRACK_CAPSULA || id == TRACK_SUGO || id == TRACK_DRAGON || id == TRACK_NOCHE) {
         static float tmp[TRACK_MAX_PTS];
         int k;
         /* fuerza y tope del peralte de cada pista (tope 0.09 = 5 grados, 0.20 = 11, 0.33 = 18) */
@@ -10675,6 +11103,7 @@ void track_build_centerline(Track *tr, int id) {
         if (id == TRACK_CAPSULA) { kf = 10.0f; tope = 0.13f; }   /* peralte ligero en las curvas de la espiral */
         if (id == TRACK_SUGO) { kf = 10.0f; tope = 0.12f; }   /* peralte ligero, de circuito de montana */
         if (id == TRACK_DRAGON) { kf = 10.0f; tope = 0.12f; }
+        if (id == TRACK_NOCHE) { kf = 13.0f; tope = 0.17f; }   /* peralte marcado en las curvas del cerro */
         if (id == TRACK_CANTERA || id == TRACK_TUCAN || id == TRACK_PARQUELAGO) { kf = 9.0f; tope = 0.12f; }
         if (id == TRACK_OVALO) { kf = 45.0f; tope = 0.33f; }   /* ovalo: curvas muy peraltadas */
         if (id == TRACK_NINOS) { kf = 60.0f; tope = 0.53f; }
@@ -10735,7 +11164,7 @@ void track_build_centerline(Track *tr, int id) {
     }
 
     for (i = 0; i < tr->n; i++) {
-        tr->bridge[i] = (id == TRACK_OCHO && tr->p[i].y > 1.2f);
+        tr->bridge[i] = (id == TRACK_OCHO && tr->p[i].y > 1.2f) || (id == TRACK_NOCHE && noche_barranca(tr->p[i].x, tr->p[i].z) < tr->p[i].y - 2.0f);
         tr->tunnel[i] = 0;
     }
     if (id == TRACK_VALLE) {
@@ -10992,6 +11421,21 @@ void track_build(Track *tr, int id) {
         anillo_lejano(tr, SMA_LEJOS - 0.1f, col(180, 160, 124), col(132, 126, 104));
         scenery_sma(tr);
         tr->fog_start = 700.0f; tr->fog_end = 3000.0f; tr->zfar = 3600.0f;
+        break;
+    case TRACK_NOCHE:
+        /* ciudad de noche en el cerro: muros de concreto, puente atirantado y torres con luces */
+        grass = col(30, 46, 34);
+        tr->terrain = 13; tr->street_y = 0.0f;
+        tr->curb_a = col(232, 190, 40); tr->curb_b = col(40, 40, 44);
+        tr->sky_top = col(10, 14, 30); tr->sky_horizon = col(46, 54, 72); tr->fog = col(36, 42, 58);
+        g_asf_on = 1; g_asf_a = col(64, 64, 70); g_asf_b = col(70, 70, 76);
+        build_road(tr, col(168, 164, 156), col(150, 146, 140), grass);
+        g_asf_on = 0;
+        mesh_init(&tr->world);
+        build_world_terrain(tr);
+        cielo_noche(tr);
+        scenery_noche(tr);
+        tr->fog_start = 600.0f; tr->fog_end = 3800.0f; tr->zfar = 4200.0f;
         break;
     case TRACK_DRAGON:
         /* isla tropical con forma de dragon: pasto, playa y mar */
