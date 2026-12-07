@@ -249,6 +249,38 @@ int main(int argc, char **argv) {
         printf("capturas patrulla: %d\n", n);
         return 0;
     }
+    if (argc > 1 && strcmp(argv[1], "gp") == 0) {
+        /* Grand Prix completo por los menus reales: copa (arg 2), clase 0=C 1=B 2=A (arg 3), 1 vuelta por carrera */
+        int copa = argc > 2 ? atoi(argv[2]) : 0, clase = argc > 3 ? atoi(argv[3]) : 0, k, f, carrera = 0;
+        char nm[32];
+        game_init();
+        game_frame(none, 1.0f / 60.0f);
+        press(BTN_DOWN, 8); press(BTN_A, 10);                 /* titulo -> GRAND PRIX */
+        for (k = 0; k < copa; k++) press(BTN_DOWN, 8);
+        shot("gp_copas");
+        press(BTN_A, 10);                                       /* copa */
+        for (k = 0; k < clase; k++) press(BTN_DOWN, 8);
+        press(BTN_LEFT, 8); press(BTN_LEFT, 8);                 /* 1 vuelta por carrera (3 -> 1) */
+        shot("gp_clase");
+        press(BTN_A, 10);                                       /* clase */
+        shot("gp_auto");
+        press(BTN_A, 10);                                       /* auto -> empieza */
+        g_dbg_autoplayer = 1;
+        for (f = 0; f < 60 * 60 * 40 && game_state() != 14; f++) {
+            game_frame(none, 1.0f / 60.0f);
+            if (game_state() == 13) {   /* resultados del GP */
+                for (k = 0; k < 30; k++) game_frame(none, 1.0f / 60.0f);
+                snprintf(nm, sizeof(nm), "gp_res%d", ++carrera);
+                shot(nm);
+                game_debug_gp_print();
+                press(BTN_A, 10);
+            }
+        }
+        for (k = 0; k < 20; k++) game_frame(none, 1.0f / 60.0f);
+        shot("gp_podio");
+        printf("estado final %d tras %d carreras (%.0f s)\n", game_state(), carrera, f / 60.0f);
+        return 0;
+    }
     if (argc > 1 && strcmp(argv[1], "vueltas") == 0) {
         extern int g_pc_music;
         /* flujo real del menu: elegir 5 vueltas y verificar que la carrera las use */

@@ -137,6 +137,7 @@ void race_wreck_matrix(const Wreck *w, M34 out);
 void race_debris_matrix(const Debris *d, M34 out);
 CarInput race_pad_to_input(const PadIn *pad);
 CarInput race_autopilot(const Race *r, Entity *e, float dt);
+extern int g_dbg_autoplayer;
 int race_all_players_done(const Race *r);
 
 #endif

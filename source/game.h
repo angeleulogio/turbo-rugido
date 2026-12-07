@@ -12,4 +12,5 @@ int game_wants_exit(void);
 int game_state(void);
 void game_debug_start_race(int track, int mode, int nplayers, int car0, int car1);
 
+void game_debug_gp_print(void);
 #endif

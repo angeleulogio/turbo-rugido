@@ -104,7 +104,11 @@ static void arcade_step(Vehicle *v, PhysMode mode, const CarInput *in, const Tra
     }
 
     /* acelerador / freno */
-    if (in->throttle > 0.05f && spd > -0.5f) {
+    if (in->throttle > 0.05f && spd < -0.05f) {
+        /* yendo en reversa, el acelerador frena fuerte hasta 0 y luego empieza a avanzar */
+        spd += (choques ? 22.0f : (calle ? 20.0f : 19.0f)) * in->throttle * dt;
+        if (spd > 0) spd = 0;
+    } else if (in->throttle > 0.05f) {
         float k = 1.0f - (spd / vmax) * (spd / vmax);
         if (spd > vmax) spd -= (spd - vmax) * 0.8f * dt;
         else spd += acc * in->throttle * clampf(k, 0.05f, 1.0f) * dt;
@@ -227,6 +231,7 @@ static void sim_substep(Vehicle *v, const CarInput *in, float dt) {
         drive = in->throttle * fminf(sp->power / fmaxf(avf, 6.0f), mu * Fz_drive * 0.92f);
     }
     brake = 0;
+    if (in->throttle > 0.02f && vf <= -0.5f) brake = in->throttle * mu * m * g * 0.95f;   /* en reversa, el acelerador frena */
     if (in->brake > 0.02f) {
         if (vf > 0.6f) brake = in->brake * mu * m * g * 0.95f;  /* ABS */
         else if (in->throttle < 0.05f) drive = -in->brake * 4500.0f * (vf > -8.0f ? 1.0f : 0.0f);

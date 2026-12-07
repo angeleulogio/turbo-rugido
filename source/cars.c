@@ -64,6 +64,8 @@ const CarSpec CAR_SPECS[CAR_COUNT] = {
     {"TURISMO 96", "SEDAN DE TURISMO DE LOS 90", 0.78f, 0.82f, 0.90f, 69.5f, 10.4f, 1.12f, 1.05f, 1150, 240000, 1.14f, 1, 0.60f, 40, {245, 245, 245, 255}, {20, 120, 60, 255}},
     {"ZAFIRO LM", "SUPERDEPORTIVO DE CARRERAS", 0.99f, 0.94f, 0.84f, 80.0f, 12.0f, 1.08f, 1.00f, 1050, 480000, 1.18f, 0, 0.42f, 41, {20, 110, 80, 255}, {240, 240, 240, 255}},
     {"FAMILIAR 95", "MINIVAN DE LOS 90", 0.32f, 0.36f, 0.50f, 58.0f, 7.6f, 0.94f, 1.00f, 1700, 120000, 1.02f, 1, 0.58f, 42, {110, 130, 150, 255}, {200, 202, 210, 255}},
+    /* el GRULLA 92 preparado: carroceria ancha, traccion total y el segundo mejor manejo del juego */
+    {"GRULLA R", "SEDAN COMPACTO PREPARADO", 0.92f, 0.92f, 1.00f, 74.5f, 11.2f, 1.23f, 1.12f, 1050, 380000, 1.325f, 2, 0.56f, 43, {118, 122, 132, 255}, {214, 30, 36, 255}},
     {"PATRULLA", "INTERCEPTOR DE LA POLICIA", 0.86f, 0.80f, 0.72f, 72.0f, 10.0f, 1.04f, 0.98f, 1520, 290000, 1.10f, 0, 0.52f, 8, {24, 24, 30, 255}, {245, 245, 250, 255}},
 };
 
@@ -112,6 +114,7 @@ const CarInfo CAR_INFO[CAR_COUNT] = {
     {"4 CIL. 2.0", "SEDAN DE TURISMO CON ALERON Y LABIO.", "TRACCION DELANTERA: CLAVADO EN LAS CURVAS.", "IDEA DEL HERMANO"},
     {"V12 CENTRAL", "TOMA EN EL TECHO Y ALERON DE CARRERAS.", "LIGERO, VELOZ Y MUY ESTABLE.", "IDEA DEL HERMANO"},
     {"4 CIL. 2.4", "MINIVAN FAMILIAR DE SIETE ASIENTOS.", "LENTA, PERO LLEVA A TODA LA FAMILIA.", "IDEA DEL HERMANO"},
+    {"4 CIL. TURBO 2.0", "EL GRULLA ANCHO, CON ALERON ALTO Y LABIO.", "TRACCION TOTAL: EL SEGUNDO MEJOR MANEJO.", "EL GRULLA 92, PREPARADO"},
     {"V8 POLICIA", "INTERCEPTOR CON DEFENSA DE EMPUJE.", "EL MISMO AUTO QUE TE PERSIGUE.", "DISENO ORIGINAL DEL JUEGO"},
 };
 
@@ -131,6 +134,7 @@ const char CAR_CLASS[CAR_COUNT] = {
     'B', 'A', 'A', 'A', 'B', 'B',                /* RUGIDO 500, CENTELLA C, ESTRELLA GT1, BISONTE GTR, GUAYINA RS, LANZA FF */
     'B',                                         /* TIFON 68 */
     'A', 'A', 'A', 'B', 'B', 'A', 'C',           /* FULMINE 8, RAIJIN V12, VORTICE X, ESTELA V8, TURISMO 96, ZAFIRO LM, FAMILIAR 95 */
+    'A',                                         /* GRULLA R */
     'B'                                          /* PATRULLA */
 };
 
@@ -1246,6 +1250,55 @@ void car_build_mesh(Mesh *m, int shape, Col paint, Col accent) {
         mesh_box(m, v3(0.56f, 1.78f, -0.60f), v3(0.62f, 1.84f, 1.80f), negro, negro);
         wheel(m, -0.86f, -1.55f, 0.33f, 0.24f); wheel(m, 0.86f, -1.55f, 0.33f, 0.24f);
         wheel(m, -0.86f, 1.60f, 0.33f, 0.24f); wheel(m, 0.86f, 1.60f, 0.33f, 0.24f);
+        break;
+    }
+    case 43: { /* GRULLA R: el sedan compacto preparado, rebajado, con salpicaderas anchas, faldones,
+                  defensa con toma grande y labio, difusor y aleron alto sobre soportes */
+        Sec s[] = {{-2.20f, 0.84f, 0.22f, 0.54f, 0.68f}, {-1.30f, 0.86f, 0.20f, 0.58f, 0.77f}, {0.30f, 0.87f, 0.20f, 0.60f, 0.80f},
+                   {1.45f, 0.87f, 0.22f, 0.60f, 0.83f}, {2.15f, 0.85f, 0.26f, 0.60f, 0.82f}};
+        Col negro = col(16, 16, 20), faro = col(236, 240, 250), rojo = col(220, 26, 30), carbono = col(40, 40, 46);
+        int sd, ax;
+        body(m, s, 5, paint, dark);
+        cabin(m, -0.95f, 1.20f, 0.80f, 1.34f, 0.82f, 0.68f, 0.58f, 0.42f, paint, glass);
+        stripe(m, s, 5, 0.06f, accent);
+        for (sd = -1; sd <= 1; sd += 2) {
+            float x = sd * 0.875f;
+            /* salpicaderas anchas sobre cada rueda */
+            for (ax = 0; ax < 2; ax++) {
+                float z = ax ? 1.40f : -1.45f;
+                mesh_box(m, v3(sd > 0 ? 0.84f : -1.08f, 0.26f, z - 0.58f), v3(sd > 0 ? 1.08f : -0.84f, 0.70f, z + 0.58f), paint, paint);
+                mesh_quad_flat(m, v3(sd * 1.085f, 0.26f, z - 0.58f), v3(sd * 1.085f, 0.26f, z + 0.58f), v3(sd * 1.085f, 0.32f, z + 0.58f), v3(sd * 1.085f, 0.32f, z - 0.58f), accent);
+            }
+            /* faldon entre las salpicaderas y franja de acento */
+            mesh_box(m, v3(sd > 0 ? 0.84f : -1.02f, 0.14f, -0.87f), v3(sd > 0 ? 1.02f : -0.84f, 0.30f, 0.82f), carbono, carbono);
+            mesh_quad_flat(m, v3(x * 1.004f, 0.46f, -0.85f), v3(x * 1.004f, 0.46f, 0.80f), v3(x * 1.004f, 0.52f, 0.80f), v3(x * 1.004f, 0.52f, -0.85f), accent);
+            /* pilar entre puertas y espejo */
+            mesh_quad_flat(m, v3(x * 0.97f, 0.82f, 0.06f), v3(x * 0.97f, 0.82f, 0.16f), v3(x * 0.80f, 1.33f, 0.16f), v3(x * 0.80f, 1.33f, 0.06f), negro);
+            mesh_box(m, v3(x - (sd > 0 ? 0 : 0.14f), 0.84f, -0.92f), v3(x + (sd > 0 ? 0.14f : 0), 0.94f, -0.80f), paint, paint);
+            /* faros rasgados y tomas laterales de la defensa */
+            mesh_quad_flat(m, v3(sd * 0.36f, 0.52f, -2.205f), v3(sd * 0.80f, 0.50f, -2.17f), v3(sd * 0.80f, 0.58f, -2.15f), v3(sd * 0.36f, 0.60f, -2.20f), faro);
+            mesh_quad_flat(m, v3(sd * 0.55f, 0.24f, -2.33f), v3(sd * 0.86f, 0.24f, -2.28f), v3(sd * 0.86f, 0.40f, -2.28f), v3(sd * 0.55f, 0.40f, -2.33f), negro);
+            /* canards a los lados de la defensa */
+            mesh_box(m, v3(sd > 0 ? 0.80f : -1.00f, 0.38f, -2.34f), v3(sd > 0 ? 1.00f : -0.80f, 0.41f, -2.14f), carbono, carbono);
+            /* calaveras anchas, escape doble y soportes del aleron */
+            mesh_quad_flat(m, v3(sd * 0.30f, 0.60f, 2.155f), v3(sd * 0.84f, 0.60f, 2.155f), v3(sd * 0.84f, 0.70f, 2.155f), v3(sd * 0.30f, 0.70f, 2.155f), rojo);
+            mesh_box(m, v3(sd * 0.60f - 0.10f, 0.20f, 2.20f), v3(sd * 0.60f + 0.10f, 0.32f, 2.40f), col(186, 188, 196), negro);
+            mesh_box(m, v3(sd * 0.66f - 0.04f, 0.83f, 1.86f), v3(sd * 0.66f + 0.04f, 1.18f, 2.10f), carbono, carbono);
+            mesh_box(m, v3(sd * 1.00f - 0.02f, 1.08f, 1.82f), v3(sd * 1.00f + 0.02f, 1.32f, 2.26f), accent, accent);   /* placas del aleron */
+        }
+        /* defensa delantera con toma grande al centro y labio */
+        mesh_box(m, v3(-0.92f, 0.20f, -2.34f), v3(0.92f, 0.50f, -2.16f), paint, paint);
+        mesh_quad_flat(m, v3(-0.45f, 0.24f, -2.345f), v3(0.45f, 0.24f, -2.345f), v3(0.45f, 0.46f, -2.345f), v3(-0.45f, 0.46f, -2.345f), negro);
+        mesh_box(m, v3(-1.00f, 0.10f, -2.46f), v3(1.00f, 0.16f, -2.20f), carbono, carbono);
+        /* defensa trasera con difusor */
+        mesh_box(m, v3(-0.92f, 0.22f, 2.10f), v3(0.92f, 0.50f, 2.30f), paint, paint);
+        mesh_quad_flat(m, v3(-0.70f, 0.12f, 2.32f), v3(0.70f, 0.12f, 2.32f), v3(0.70f, 0.30f, 2.305f), v3(-0.70f, 0.30f, 2.305f), carbono);
+        for (ax = -2; ax <= 2; ax++) mesh_box(m, v3(ax * 0.25f - 0.015f, 0.12f, 2.20f), v3(ax * 0.25f + 0.015f, 0.30f, 2.36f), negro, negro);
+        /* aleron alto de carreras */
+        mesh_box(m, v3(-1.00f, 1.18f, 1.82f), v3(1.00f, 1.25f, 2.24f), carbono, accent);
+        /* ruedas anchas metidas en las salpicaderas */
+        wheel(m, -0.94f, -1.45f, 0.34f, 0.30f); wheel(m, 0.94f, -1.45f, 0.34f, 0.30f);
+        wheel(m, -0.95f, 1.40f, 0.35f, 0.34f); wheel(m, 0.95f, 1.40f, 0.35f, 0.34f);
         break;
     }
     case 4: { /* sedan deportivo de 4 puertas (dibujo del hermano) */

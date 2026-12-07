@@ -227,6 +227,8 @@ CarInput race_pad_to_input(const PadIn *p) {
     return in;
 }
 
+int g_dbg_autoplayer;   /* solo pruebas en PC: el piloto automatico maneja al jugador */
+
 CarInput race_autopilot(const Race *r, Entity *e, float dt) {
     const Track *tr = r->track;
     const Vehicle *v = &e->veh;
@@ -1342,7 +1344,7 @@ void race_update(Race *r, const PadIn pads[MAX_PLAYERS], float dt) {
             if (e->bump_cool > 0) e->bump_cool -= h;
             if (e->crashed) { crash_update(r, e, h); continue; }
             if (e->is_player) {
-                CarInput in = e->finished ? race_autopilot(r, e, h) : race_pad_to_input(&pads[e->player]);
+                CarInput in = (e->finished || g_dbg_autoplayer) ? race_autopilot(r, e, h) : race_pad_to_input(&pads[e->player]);
                 veh_step(&e->veh, r->mode, &in, r->track, h);
                 e->pos = e->veh.pos; e->yaw = e->veh.yaw; e->pitch = e->veh.pitch;
                 e->s = e->veh.s; e->d = e->veh.d;
