@@ -331,7 +331,7 @@ static void menu_background(int car, float ypos) {
     M34 view, model;
     plat_sky(&vp, col(20, 24, 70), col(200, 90, 60));
     {   /* los autos del trafico (furgoneta) son mas grandes: alejar la camara */
-        float k = (CAR_SPECS[car].shape >= 100 || CAR_SPECS[car].shape == 28 || CAR_SPECS[car].shape == 42) ? 1.4f : 1.0f;
+        float k = ((CAR_SPECS[car].shape == 100 || CAR_SPECS[car].shape == 101) || CAR_SPECS[car].shape == 28 || CAR_SPECS[car].shape == 42) ? 1.4f : 1.0f;
         m34_lookat(view, v3(0, 2.4f * k, 7.5f * k), v3(0, 1, 0), v3(0, 0.6f * k, 0));
     }
     plat_view_begin(&vp, 45.0f, 0.5f, 100.0f, view, col(200, 90, 60), 60.0f, 90.0f);
@@ -668,7 +668,7 @@ static void garage_screen(unsigned n0, unsigned pr0) {
 
     if (n0 & BTN_LEFT) { G.g_car = (G.g_car + CAR_COUNT - 1) % CAR_COUNT; G.g_paint = 0; plat_sfx(SFX_SELECT); }
     if (n0 & BTN_RIGHT) { G.g_car = (G.g_car + 1) % CAR_COUNT; G.g_paint = 0; plat_sfx(SFX_SELECT); }
-    if (pr0 & BTN_X) { G.g_paint = (G.g_paint + 1) % 7; plat_sfx(SFX_SELECT); }
+    if (pr0 & BTN_X) { G.g_paint = (G.g_paint + 1) % (CAR_NALT + 1); plat_sfx(SFX_SELECT); }
     if (pr0 & BTN_A) G.g_auto ^= 1;
     if (pr0 & BTN_B) { G.st = GS_TITLE; G.sel = 1; plat_sfx(SFX_SELECT); return; }
     /* gatillos L/R giran el auto; palanca arriba/abajo acerca o aleja */
@@ -684,7 +684,7 @@ static void garage_screen(unsigned n0, unsigned pr0) {
     /* auto en el centro, en un piso de exhibicion, con camara que lo rodea */
     plat_sky(&vp, col(30, 34, 46), col(96, 100, 112));
     {   /* los autos del trafico (furgoneta) son mas grandes: alejar la camara */
-        float k = (CAR_SPECS[G.g_car].shape >= 100 || CAR_SPECS[G.g_car].shape == 28 || CAR_SPECS[G.g_car].shape == 42) ? 1.45f : 1.0f;
+        float k = ((CAR_SPECS[G.g_car].shape == 100 || CAR_SPECS[G.g_car].shape == 101) || CAR_SPECS[G.g_car].shape == 28 || CAR_SPECS[G.g_car].shape == 42) ? 1.45f : 1.0f;
         d = 7.2f * G.g_zoom * k;
         m34_lookat(view, v3(sinf(G.g_yaw) * d, (1.2f + 1.1f * G.g_zoom) * k, cosf(G.g_yaw) * d), v3(0, 1, 0), v3(0, 0.25f + 0.6f * (k - 1.0f), 0));
     }
@@ -732,6 +732,11 @@ static void garage_screen(unsigned n0, unsigned pr0) {
 
 static char gp_clase_letra(int c) { return c == 0 ? 'C' : (c == 1 ? 'B' : 'A'); }
 
+static const char *gp_quien(int k) {
+    static const char *J[5] = {"CPU", "J1", "J2", "J3", "J4"};
+    return J[G.gp_human[k] < 0 || G.gp_human[k] > 4 ? 0 : G.gp_human[k]];
+}
+
 /* reparte los puntos de la carrera que acaba de terminar */
 static void gp_sumar_puntos(void) {
     int i;
@@ -742,7 +747,7 @@ static void gp_sumar_puntos(void) {
         G.gp_place[i] = pl;
         G.gp_pts[i] += G.gp_last[i];
         G.gp_car[i] = e->car;
-        G.gp_human[i] = e->is_player;
+        G.gp_human[i] = e->is_player ? e->player + 1 : 0;   /* 0 = CPU, 1..4 = jugador */
     }
 }
 
@@ -773,14 +778,14 @@ static void render_gp_results(void) {
     for (place = 1; place <= RACERS; place++)
         for (i = 0; i < RACERS; i++) {
             if (G.gp_place[i] != place) continue;
-            snprintf(b, sizeof(b), "%d. %-12s %-3s +%d", place, CAR_SPECS[G.gp_car[i]].name, G.gp_human[i] ? "J1" : "CPU", G.gp_last[i]);
+            snprintf(b, sizeof(b), "%d. %-12s %-3s +%d", place, CAR_SPECS[G.gp_car[i]].name, gp_quien(i), G.gp_last[i]);
             text_draw(80, 100 + (place - 1) * 26, b, 2.2f, G.gp_human[i] ? YELLOW : WHITE);
         }
     text_draw_center(SCREEN_W / 2, 214, "TABLA GENERAL", 2.5f, ORANGE);
     gp_tabla(orden);
     for (i = 0; i < RACERS; i++) {
         int k = orden[i];
-        snprintf(b, sizeof(b), "%d. %-12s %-3s %3d PTS", i + 1, CAR_SPECS[G.gp_car[k]].name, G.gp_human[k] ? "J1" : "CPU", G.gp_pts[k]);
+        snprintf(b, sizeof(b), "%d. %-12s %-3s %3d PTS", i + 1, CAR_SPECS[G.gp_car[k]].name, gp_quien(k), G.gp_pts[k]);
         text_draw(80, 244 + i * 26, b, 2.2f, G.gp_human[k] ? YELLOW : WHITE);
     }
     {
@@ -796,11 +801,16 @@ static void render_gp_final(void) {
     char b[64];
     static const Col PODIO[3] = {{250, 200, 40, 255}, {200, 204, 214, 255}, {205, 127, 50, 255}};
     gp_tabla(orden);
-    for (i = 0; i < RACERS; i++) if (G.gp_human[orden[i]]) mi = i;
+    for (i = 0; i < RACERS; i++) if (G.gp_human[orden[i]]) { mi = i; break; }   /* el mejor jugador */
     plat_rect(40, 24, SCREEN_W - 80, SCREEN_H - 48, cola(0, 0, 0, 170));
     snprintf(b, sizeof(b), "%s - CLASE %c", GP_COPAS[G.gp_cup].nombre, gp_clase_letra(G.gp_class));
     text_draw_center(SCREEN_W / 2, 36, b, 2.5f, YELLOW);
-    if (mi == 0) text_draw_center(SCREEN_W / 2, 68, "CAMPEON!", 5, PODIO[0]);
+    if (G.nplayers > 1) {   /* varios jugadores: quien gano la copa */
+        if (G.gp_human[orden[0]]) snprintf(b, sizeof(b), "%s CAMPEON!", gp_quien(orden[0]));
+        else snprintf(b, sizeof(b), "GANO LA CPU - MEJOR: %s (%d%s)", gp_quien(orden[mi]), mi + 1, mi == 1 ? "DO" : (mi == 2 ? "ER" : "TO"));
+        text_draw_center(SCREEN_W / 2, 72, b, G.gp_human[orden[0]] ? 4.5f : 2.5f, G.gp_human[orden[0]] ? PODIO[0] : WHITE);
+    }
+    else if (mi == 0) text_draw_center(SCREEN_W / 2, 68, "CAMPEON!", 5, PODIO[0]);
     else {
         snprintf(b, sizeof(b), "TERMINASTE EN %d%s LUGAR", mi + 1, mi == 1 ? "DO" : (mi == 2 ? "ER" : "TO"));
         text_draw_center(SCREEN_W / 2, 76, b, 3, WHITE);
@@ -817,13 +827,14 @@ static void render_gp_final(void) {
             snprintf(b, sizeof(b), "%d", pos + 1);
             text_draw_center(x + 60, 330 - h + 8, b, 4, col(30, 30, 40));
             text_draw_center(x + 60, 330 - h - 46, CAR_SPECS[G.gp_car[k]].name, 1.6f, G.gp_human[k] ? YELLOW : WHITE);
-            snprintf(b, sizeof(b), "%d PTS", G.gp_pts[k]);
+            if (G.gp_human[k]) snprintf(b, sizeof(b), "%s - %d PTS", gp_quien(k), G.gp_pts[k]);
+            else snprintf(b, sizeof(b), "%d PTS", G.gp_pts[k]);
             text_draw_center(x + 60, 330 - h - 26, b, 1.6f, GREY);
         }
     }
     {
         int k = orden[3];
-        snprintf(b, sizeof(b), "4. %s  %s  %d PTS", CAR_SPECS[G.gp_car[k]].name, G.gp_human[k] ? "J1" : "CPU", G.gp_pts[k]);
+        snprintf(b, sizeof(b), "4. %s  %s  %d PTS", CAR_SPECS[G.gp_car[k]].name, gp_quien(k), G.gp_pts[k]);
         text_draw_center(SCREEN_W / 2, 350, b, 2, G.gp_human[k] ? YELLOW : GREY);
     }
     text_draw_center(SCREEN_W / 2, 420, "A: MENU PRINCIPAL", 2, WHITE);
@@ -856,7 +867,7 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
             plat_sfx(SFX_SELECT);
             G.gp = 0;
             if (G.sel == 0) { G.st = GS_PLAYERS; G.sel = G.nplayers - 1; }
-            else if (G.sel == 1) { G.st = GS_GP_CUP; G.sel = G.gp_cup; }
+            else if (G.sel == 1) { G.gp = 2; G.st = GS_PLAYERS; G.sel = G.nplayers - 1; }   /* gp = 2: eligiendo, aun no empieza */
             else { G.st = GS_GARAGE; G.g_yaw = 0.6f; G.g_zoom = 1.0f; G.g_auto = 1; G.g_built_car = -1; }
         }
         break;
@@ -876,8 +887,13 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
         text_draw_center(SCREEN_W / 2, 270, ayuda[G.sel], 2, GREY);
         if (n0 & BTN_UP) { G.sel = (G.sel + 3) % 4; plat_sfx(SFX_SELECT); }
         if (n0 & BTN_DOWN) { G.sel = (G.sel + 1) % 4; plat_sfx(SFX_SELECT); }
-        if (pr0 & BTN_A) { G.nplayers = G.sel + 1; G.st = GS_MODE; G.sel = mode_menu_index(G.mode); plat_sfx(SFX_SELECT); }
-        if (pr0 & BTN_B) { G.st = GS_TITLE; G.sel = 0; }
+        if (pr0 & BTN_A) {
+            G.nplayers = G.sel + 1;
+            if (G.gp) { G.st = GS_GP_CUP; G.sel = G.gp_cup; }
+            else { G.st = GS_MODE; G.sel = mode_menu_index(G.mode); }
+            plat_sfx(SFX_SELECT);
+        }
+        if (pr0 & BTN_B) { G.st = GS_TITLE; G.sel = G.gp ? 1 : 0; G.gp = 0; }
         break;
     }
 
@@ -976,14 +992,15 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
         stat_bar(140, 395, "ACELERAC.", sp->stat_accel);
         stat_bar(140, 420, "MANEJO", sp->stat_handling);
         {   /* pintura: X cambia el color, con una muestra */
-            static const char *pn[7] = {"ORIGINAL", "COLOR 1", "COLOR 2", "COLOR 3", "COLOR 4", "COLOR 5", "COLOR 6"};
+            static const char *pn[CAR_NALT + 1] = {"ORIGINAL", "VERDE", "NARANJA", "BLANCO", "NEGRO", "TURQUESA", "FIUSHA", "ROJO", "AZUL",
+                                                   "AMARILLO", "MORADO", "PLATA", "VERDE LIMA", "VINO", "VERDE OSCURO", "ROSA"};
             Col pc = paint_color(G.sel, G.paint[cp]);
             snprintf(b, sizeof(b), "PINTURA: %s", pn[G.paint[cp]]);
             text_draw_center(SCREEN_W / 2, 140, b, 2, WHITE);
             plat_rect(SCREEN_W / 2 - 40, 160, 80, 12, cola(0, 0, 0, 160));
             plat_rect(SCREEN_W / 2 - 38, 162, 76, 8, pc);
             text_draw_center(SCREEN_W / 2, 452, "X: CAMBIAR PINTURA", 1.5f, GREY);
-            if (pp & BTN_X) { G.paint[cp] = (G.paint[cp] + 1) % 7; plat_sfx(SFX_SELECT); }
+            if (pp & BTN_X) { G.paint[cp] = (G.paint[cp] + 1) % (CAR_NALT + 1); plat_sfx(SFX_SELECT); }
         }
         /* izquierda/derecha: autos de la misma clase; arriba/abajo: otra clase (C, B, A) */
         if (nn & (BTN_LEFT | BTN_RIGHT)) {
@@ -1003,17 +1020,22 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
         if (pp & BTN_A) {
             G.cars[cp] = G.sel;
             plat_sfx(SFX_SELECT);
-            if (G.gp) {   /* arranca el Grand Prix */
+            if (cp < G.nplayers - 1) {
+                int k;
+                G.car_player = cp + 1; G.sel = G.cars[cp + 1];
+                if (G.gp && CAR_CLASS[G.sel] != gp_clase_letra(G.gp_class))   /* el siguiente jugador empieza en un auto de la clase */
+                    for (k = 0; k < CAR_COUNT; k++) if (CAR_CLASS[k] == gp_clase_letra(G.gp_class)) { G.sel = k; break; }
+            }
+            else if (G.gp) {   /* arranca el Grand Prix */
                 memset(G.gp_pts, 0, sizeof(G.gp_pts));
                 G.gp_race = 0;
                 gp_cargar_carrera();
             }
-            else if (cp < G.nplayers - 1) { G.car_player = cp + 1; G.sel = G.cars[cp + 1]; }
             else G.st = GS_LOADING;
         }
         if (pp & BTN_B) {
-            if (G.gp) { G.st = GS_GP_CLASS; G.sel = G.gp_class; }
-            else if (cp > 0) { G.car_player = cp - 1; G.sel = G.cars[cp - 1]; }
+            if (cp > 0) { G.car_player = cp - 1; G.sel = G.cars[cp - 1]; }
+            else if (G.gp) { G.st = GS_GP_CLASS; G.sel = G.gp_class; }
             else { G.st = GS_TRACK; G.sel = G.track; }
         }
         break;
@@ -1100,11 +1122,15 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
             snprintf(b, sizeof(b), "%d. %s", k + 1, track_name(cp->pistas[k]));
             text_draw(60 + (k & 1) * 280, 352 + (k >> 1) * 28, b, 1.8f, WHITE);
         }
-        text_draw_center(SCREEN_W / 2, 420, "4 CARRERAS - PUNTOS: 10 / 7 / 5 / 3", 1.6f, GREY);
+        {
+            char b2[48];
+            snprintf(b2, sizeof(b2), "4 CARRERAS - PUNTOS: 10/7/5/3 - %d JUGADOR%s", G.nplayers, G.nplayers == 1 ? "" : "ES");
+            text_draw_center(SCREEN_W / 2, 420, b2, 1.6f, GREY);
+        }
         if (n0 & BTN_UP) { G.sel = (G.sel + GP_CUPS - 1) % GP_CUPS; plat_sfx(SFX_SELECT); }
         if (n0 & BTN_DOWN) { G.sel = (G.sel + 1) % GP_CUPS; plat_sfx(SFX_SELECT); }
         if (pr0 & BTN_A) { G.gp_cup = G.sel; G.st = GS_GP_CLASS; G.sel = G.gp_class; plat_sfx(SFX_SELECT); }
-        if (pr0 & BTN_B) { G.st = GS_TITLE; G.sel = 1; }
+        if (pr0 & BTN_B) { G.st = GS_PLAYERS; G.sel = G.nplayers - 1; }
         break;
     }
 
@@ -1131,7 +1157,7 @@ void game_frame(const PadIn pads[MAX_PLAYERS], float dt) {
         if (pr0 & BTN_X) { G.mode = (G.mode == fis[0]) ? fis[1] : fis[0]; plat_sfx(SFX_SELECT); }
         if (pr0 & BTN_A) {
             int k;
-            G.gp_class = G.sel; G.gp = 1; G.nplayers = 1; G.police = 0; G.car_player = 0;
+            G.gp_class = G.sel; G.gp = 1; G.police = 0; G.car_player = 0;   /* los jugadores ya se eligieron */
             G.sel = G.cars[0];
             if (CAR_CLASS[G.sel] != gp_clase_letra(G.gp_class))
                 for (k = 0; k < CAR_COUNT; k++) if (CAR_CLASS[k] == gp_clase_letra(G.gp_class)) { G.sel = k; break; }

@@ -1,5 +1,6 @@
 /* cars.c - especificaciones y modelado de autos originales (estilo low-poly) */
 #include "cars.h"
+#include "modelo_zorro85.h"   /* malla del ZORRO 85, modelo 3D del jugador */
 
 const CarSpec CAR_SPECS[CAR_COUNT] = {
     /* name, desc, spd, acc, hnd, vmax, accel, turn, drift, mass, power, grip, drive, wf, shape, paint, accent */
@@ -66,6 +67,13 @@ const CarSpec CAR_SPECS[CAR_COUNT] = {
     {"FAMILIAR 95", "MINIVAN DE LOS 90", 0.32f, 0.36f, 0.50f, 58.0f, 7.6f, 0.94f, 1.00f, 1700, 120000, 1.02f, 1, 0.58f, 42, {110, 130, 150, 255}, {200, 202, 210, 255}},
     /* el GRULLA 92 preparado: carroceria ancha, traccion total y el segundo mejor manejo del juego */
     {"GRULLA R", "SEDAN COMPACTO PREPARADO", 0.92f, 0.92f, 1.00f, 74.5f, 11.2f, 1.23f, 1.12f, 1050, 380000, 1.325f, 2, 0.56f, 43, {118, 122, 132, 255}, {214, 30, 36, 255}},
+    /* deportivo de motor central de los 70 (diseno original): cuna baja con faros escondidos */
+    {"TIBURON 72", "DEPORTIVO DE MOTOR CENTRAL DE LOS 70", 0.88f, 0.80f, 0.70f, 72.0f, 10.2f, 1.02f, 1.12f, 1400, 310000, 1.10f, 0, 0.42f, 44, {214, 72, 30, 255}, {24, 24, 28, 255}},
+    /* autos del trafico que tambien se pueden elegir */
+    {"RELAMPAGO GT", "EL DEPORTIVO DEL TRAFICO", 0.94f, 0.88f, 0.80f, 76.5f, 11.0f, 1.08f, 1.08f, 1350, 400000, 1.14f, 0, 0.52f, 102, {230, 230, 235, 255}, {24, 24, 28, 255}},
+    {"CHISPA TURBO", "EL HATCHBACK DEPORTIVO DEL TRAFICO", 0.80f, 0.82f, 0.86f, 70.0f, 10.4f, 1.12f, 1.05f, 1150, 240000, 1.12f, 1, 0.62f, 103, {200, 30, 36, 255}, {24, 24, 28, 255}},
+    /* modelo 3D hecho por el jugador en Blender: coupe de los 80 con carroceria ancha */
+    {"ZORRO 85", "COUPE DE LOS 80 DEL JUGADOR", 0.58f, 0.66f, 0.80f, 66.5f, 9.6f, 1.08f, 1.22f, 1000, 180000, 1.06f, 0, 0.53f, 45, {236, 236, 232, 255}, {24, 24, 28, 255}},
     {"PATRULLA", "INTERCEPTOR DE LA POLICIA", 0.86f, 0.80f, 0.72f, 72.0f, 10.0f, 1.04f, 0.98f, 1520, 290000, 1.10f, 0, 0.52f, 8, {24, 24, 30, 255}, {245, 245, 250, 255}},
 };
 
@@ -115,6 +123,10 @@ const CarInfo CAR_INFO[CAR_COUNT] = {
     {"V12 CENTRAL", "TOMA EN EL TECHO Y ALERON DE CARRERAS.", "LIGERO, VELOZ Y MUY ESTABLE.", "IDEA DEL HERMANO"},
     {"4 CIL. 2.4", "MINIVAN FAMILIAR DE SIETE ASIENTOS.", "LENTA, PERO LLEVA A TODA LA FAMILIA.", "IDEA DEL HERMANO"},
     {"4 CIL. TURBO 2.0", "EL GRULLA ANCHO, CON ALERON ALTO Y LABIO.", "TRACCION TOTAL: EL SEGUNDO MEJOR MANEJO.", "EL GRULLA 92, PREPARADO"},
+    {"V8 CENTRAL", "CUNA BAJA, FAROS ESCONDIDOS Y PERSIANAS.", "CLASICO DE LOS 70: RAPIDO Y BRAVO.", "DISENO ORIGINAL DEL JUEGO"},
+    {"V8 4.0", "COUPE LARGO Y BAJO QUE VA POR LA CALLE.", "SALE EN EL TRAFICO: ALCANZALO Y LLEVATELO.", "AUTO DEL TRAFICO"},
+    {"4 CIL. TURBO 2.0", "HATCHBACK DE 5 PUERTAS CON ALERONCITO.", "SALE EN EL TRAFICO: AGIL Y NOBLE.", "AUTO DEL TRAFICO"},
+    {"4 CIL. 1.6 16V", "COUPE OCHENTERO ANCHO CON ALERON TRASERO.", "LIGERO Y DE TRACCION TRASERA: DERRAPA SOLO.", "MODELO 3D DEL JUGADOR"},
     {"V8 POLICIA", "INTERCEPTOR CON DEFENSA DE EMPUJE.", "EL MISMO AUTO QUE TE PERSIGUE.", "DISENO ORIGINAL DEL JUEGO"},
 };
 
@@ -135,6 +147,10 @@ const char CAR_CLASS[CAR_COUNT] = {
     'B',                                         /* TIFON 68 */
     'A', 'A', 'A', 'B', 'B', 'A', 'C',           /* FULMINE 8, RAIJIN V12, VORTICE X, ESTELA V8, TURISMO 96, ZAFIRO LM, FAMILIAR 95 */
     'A',                                         /* GRULLA R */
+    'B',                                         /* TIBURON 72 */
+    'A',                                         /* RELAMPAGO GT */
+    'B',                                         /* CHISPA TURBO */
+    'C',                                         /* ZORRO 85 */
     'B'                                          /* PATRULLA */
 };
 
@@ -143,9 +159,10 @@ const CarSpec SUPER_PATRULLA = {"SUPER PATRULLA", "INTERCEPTOR DE ALTA VELOCIDAD
 
 const CarSpec *car_spec(int i) { return i == CAR_SUPERPOLICE ? &SUPER_PATRULLA : &CAR_SPECS[i]; }
 
-const Col CAR_ALT_PAINTS[6] = {
-    {30, 160, 90, 255}, {240, 120, 30, 255}, {230, 230, 235, 255},
-    {40, 40, 48, 255},  {60, 190, 220, 255}, {200, 40, 120, 255}
+const Col CAR_ALT_PAINTS[CAR_NALT] = {
+    {30, 160, 90, 255},  {240, 120, 30, 255}, {230, 230, 235, 255}, {40, 40, 48, 255},   {60, 190, 220, 255},
+    {200, 40, 120, 255}, {210, 30, 36, 255},  {30, 70, 190, 255},   {250, 210, 30, 255}, {120, 50, 170, 255},
+    {160, 166, 176, 255}, {140, 200, 40, 255}, {120, 30, 40, 255},   {20, 60, 50, 255},   {230, 160, 170, 255}
 };
 
 typedef struct { float z, ws, yb, ys, yt; } Sec;
@@ -1301,6 +1318,48 @@ void car_build_mesh(Mesh *m, int shape, Col paint, Col accent) {
         wheel(m, -0.95f, 1.40f, 0.35f, 0.34f); wheel(m, 0.95f, 1.40f, 0.35f, 0.34f);
         break;
     }
+    case 44: { /* TIBURON 72: cuna de motor central de los 70, nariz plana y baja, faros escondidos,
+                  cabina corta al centro, persianas sobre el motor y salpicaderas traseras anchas */
+        Sec s[] = {{-2.20f, 0.88f, 0.22f, 0.36f, 0.42f}, {-1.40f, 0.92f, 0.20f, 0.44f, 0.56f}, {-0.40f, 0.94f, 0.20f, 0.52f, 0.68f},
+                   {0.90f, 0.98f, 0.21f, 0.58f, 0.76f}, {2.05f, 1.00f, 0.24f, 0.60f, 0.74f}};
+        Col negro = col(18, 18, 22), rojo = col(220, 26, 28), ambar = col(244, 150, 30), cromo = col(190, 192, 200);
+        int sd, k;
+        body(m, s, 5, paint, dark);
+        cabin(m, -0.70f, 0.70f, 0.70f, 1.10f, 0.74f, 0.54f, 0.65f, 0.25f, paint, glass);
+        for (k = 0; k < 6; k++) {   /* persianas negras sobre el motor */
+            float z = 0.80f + k * 0.20f;
+            mesh_quad_flat(m, v3(-0.50f, 0.775f, z), v3(0.50f, 0.775f, z), v3(0.50f, 0.765f, z + 0.10f), v3(-0.50f, 0.765f, z + 0.10f), negro);
+        }
+        for (sd = -1; sd <= 1; sd += 2) {
+            float x = sd * 0.925f;
+            /* faros escondidos: tapas cerradas en el cofre */
+            mesh_quad_flat(m, v3(sd * 0.40f, 0.505f, -1.95f), v3(sd * 0.78f, 0.505f, -1.95f), v3(sd * 0.78f, 0.54f, -1.60f), v3(sd * 0.40f, 0.54f, -1.60f), col_shade(paint, 0.85f));
+            mesh_quad_flat(m, v3(sd * 0.50f, 0.30f, -2.205f), v3(sd * 0.84f, 0.30f, -2.19f), v3(sd * 0.84f, 0.36f, -2.19f), v3(sd * 0.50f, 0.36f, -2.205f), ambar);
+            mesh_quad_flat(m, v3(x * 1.004f, 0.22f, -2.00f), v3(x * 1.004f, 0.22f, 1.90f), v3(x * 1.004f, 0.32f, 1.90f), v3(x * 1.004f, 0.32f, -2.00f), negro);
+            mesh_quad_flat(m, v3(x * 1.006f, 0.38f, 0.45f), v3(x * 1.006f, 0.40f, 0.95f), v3(x * 1.006f, 0.62f, 0.90f), v3(x * 1.006f, 0.58f, 0.45f), negro);   /* toma lateral */
+            mesh_box(m, v3(sd > 0 ? 0.92f : -1.10f, 0.26f, 0.90f), v3(sd > 0 ? 1.10f : -0.92f, 0.66f, 1.90f), paint, paint);   /* salpicadera trasera ancha */
+            mesh_quad_flat(m, v3(sd * 0.40f, 0.52f, 2.055f), v3(sd * 0.86f, 0.52f, 2.055f), v3(sd * 0.86f, 0.64f, 2.055f), v3(sd * 0.40f, 0.64f, 2.055f), rojo);
+            mesh_box(m, v3(sd * 0.30f - 0.08f, 0.22f, 2.00f), v3(sd * 0.30f + 0.08f, 0.32f, 2.16f), cromo, negro);
+        }
+        mesh_box(m, v3(-0.88f, 0.18f, -2.30f), v3(0.88f, 0.30f, -2.12f), negro, negro);   /* defensa delgada */
+        mesh_quad_flat(m, v3(-0.40f, 0.30f, -2.205f), v3(0.40f, 0.30f, -2.205f), v3(0.40f, 0.38f, -2.205f), v3(-0.40f, 0.38f, -2.205f), negro);
+        mesh_quad_flat(m, v3(-0.92f, 0.20f, 2.055f), v3(0.92f, 0.20f, 2.055f), v3(0.92f, 0.36f, 2.055f), v3(-0.92f, 0.36f, 2.055f), negro);
+        wheel(m, -0.84f, -1.40f, 0.32f, 0.26f); wheel(m, 0.84f, -1.40f, 0.32f, 0.26f);
+        wheel(m, -0.96f, 1.40f, 0.35f, 0.38f); wheel(m, 0.96f, 1.40f, 0.35f, 0.38f);
+        break;
+    }
+    case 45: { /* ZORRO 85: malla del modelo 3D del jugador (modelo_zorro85.h); pintura y acento cambian con el menu */
+        Col fijos[8];
+        int k;
+        fijos[0] = paint; fijos[1] = accent; fijos[2] = glass; fijos[3] = col(30, 30, 34);
+        fijos[4] = col(246, 244, 226); fijos[5] = col(244, 150, 30); fijos[6] = col(214, 28, 30); fijos[7] = col(240, 240, 236);
+        for (k = 0; k < ZORRO_NT; k++) {
+            const float *a = ZORRO_V[ZORRO_T[k][0]], *b = ZORRO_V[ZORRO_T[k][1]], *c = ZORRO_V[ZORRO_T[k][2]];
+            mesh_tri(m, v3(a[0], a[1], a[2]), v3(b[0], b[1], b[2]), v3(c[0], c[1], c[2]), fijos[ZORRO_T[k][3] & 7]);
+        }
+        for (k = 0; k < 4; k++) wheel(m, ZORRO_RUEDAS[k][0], ZORRO_RUEDAS[k][1], ZORRO_RUEDAS[k][2], ZORRO_RUEDAS[k][3]);
+        break;
+    }
     case 4: { /* sedan deportivo de 4 puertas (dibujo del hermano) */
         Sec s[] = {{-2.48f, 0.88f, 0.26f, 0.52f, 0.66f}, {-1.70f, 0.95f, 0.24f, 0.64f, 0.82f},
                    {0.30f, 0.96f, 0.24f, 0.70f, 0.88f}, {1.85f, 0.95f, 0.26f, 0.72f, 0.94f},
@@ -1500,6 +1559,27 @@ void traffic_build_mesh(Mesh *m, int kind, Col paint) {
         wheel(m, -0.86f, -1.35f, 0.32f, 0.24f); wheel(m, 0.86f, -1.35f, 0.32f, 0.24f);
         wheel(m, -0.86f, 1.35f, 0.32f, 0.24f); wheel(m, 0.86f, 1.35f, 0.32f, 0.24f);
         lights(m, -2.2f, 2.2f, 0.55f, 0.78f, 0.6f);
+    } else if (kind == 2) { /* coupe deportivo: largo, bajo, cabina atras y aleroncito */
+        Sec sc[] = {{-2.30f, 0.90f, 0.22f, 0.42f, 0.54f}, {-1.50f, 0.96f, 0.20f, 0.54f, 0.70f}, {0.20f, 0.98f, 0.20f, 0.60f, 0.78f},
+                    {1.60f, 0.98f, 0.22f, 0.62f, 0.82f}, {2.25f, 0.95f, 0.28f, 0.62f, 0.80f}};
+        body(m, sc, 5, paint, dark);
+        cabin(m, -0.40f, 1.30f, 0.80f, 1.18f, 0.80f, 0.60f, 0.75f, 0.60f, paint, glass);
+        mesh_box(m, v3(-0.80f, 0.82f, 1.95f), v3(0.80f, 0.90f, 2.20f), paint, paint);
+        mesh_box(m, v3(-0.94f, 0.14f, -2.40f), v3(0.94f, 0.22f, -2.20f), dark, dark);
+        wheel(m, -0.88f, -1.50f, 0.34f, 0.28f); wheel(m, 0.88f, -1.50f, 0.34f, 0.28f);
+        wheel(m, -0.90f, 1.45f, 0.35f, 0.32f); wheel(m, 0.90f, 1.45f, 0.35f, 0.32f);
+        lights(m, -2.3f, 2.25f, 0.42f, 0.66f, 0.6f);
+    } else if (kind == 3) { /* hatchback deportivo de 5 puertas */
+        Sec sc[] = {{-1.95f, 0.84f, 0.26f, 0.50f, 0.64f}, {-1.35f, 0.88f, 0.24f, 0.58f, 0.80f}, {0.20f, 0.90f, 0.24f, 0.62f, 0.86f},
+                    {1.45f, 0.90f, 0.26f, 0.62f, 0.88f}, {1.90f, 0.88f, 0.30f, 0.62f, 0.86f}};
+        body(m, sc, 5, paint, dark);
+        cabin(m, -0.85f, 1.82f, 0.86f, 1.45f, 0.86f, 0.74f, 0.62f, 0.18f, paint, glass);
+        mesh_box(m, v3(-0.70f, 1.42f, 1.55f), v3(0.70f, 1.48f, 1.80f), paint, dark);   /* aleroncito sobre el medallon */
+        mesh_quad_flat(m, v3(-0.902f, 0.40f, -1.20f), v3(-0.902f, 0.40f, 1.40f), v3(-0.902f, 0.46f, 1.40f), v3(-0.902f, 0.46f, -1.20f), dark);
+        mesh_quad_flat(m, v3(0.902f, 0.40f, -1.20f), v3(0.902f, 0.40f, 1.40f), v3(0.902f, 0.46f, 1.40f), v3(0.902f, 0.46f, -1.20f), dark);
+        wheel(m, -0.84f, -1.25f, 0.32f, 0.26f); wheel(m, 0.84f, -1.25f, 0.32f, 0.26f);
+        wheel(m, -0.84f, 1.25f, 0.32f, 0.26f); wheel(m, 0.84f, 1.25f, 0.32f, 0.26f);
+        lights(m, -1.95f, 1.90f, 0.52f, 0.74f, 0.6f);
     } else { /* furgoneta */
         mesh_box(m, v3(-1.0f, 0.3f, -2.6f), v3(1.0f, 2.3f, 2.6f), paint, col(220, 220, 225));
         mesh_quad_flat(m, v3(-0.9f, 1.3f, -2.61f), v3(0.9f, 1.3f, -2.61f), v3(0.9f, 2.1f, -2.61f), v3(-0.9f, 2.1f, -2.61f), glass);

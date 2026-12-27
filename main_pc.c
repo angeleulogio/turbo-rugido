@@ -24,6 +24,18 @@ static void press(unsigned btn, int frames_after) {
     for (i = 0; i < frames_after; i++) game_frame(p, 1.0f / 60.0f);
 }
 
+/* pulsa un boton en los 4 mandos a la vez (para menus de varios jugadores) */
+static void press_todos(unsigned btn, int frames_after) {
+    PadIn p[MAX_PLAYERS];
+    int i;
+    memset(p, 0, sizeof(p));
+    for (i = 0; i < MAX_PLAYERS; i++) { p[i].connected = 1; p[i].held = btn; p[i].pressed = btn; }
+    pc_set_pads(p);
+    game_frame(p, 1.0f / 60.0f);
+    memset(p, 0, sizeof(p));
+    for (i = 0; i < frames_after; i++) game_frame(p, 1.0f / 60.0f);
+}
+
 /* simulacion sin graficos: un jugador con piloto automatico */
 static void sim_test(int trk, int mode, int car) {
     int calor5 = mode >= 200, suv_max = 0, embestidas = 0, suv_prev_cerca[SUV_MAX] = {0};
@@ -46,6 +58,7 @@ static void sim_test(int trk, int mode, int car) {
         if (r.state != RS_COUNTDOWN && !pl->finished) {
             CarInput in = race_autopilot(&r, pl, 1.0f/60.0f);
             p[0].sx = in.steer; p[0].trig_r = in.throttle; p[0].trig_l = in.brake;
+            if (getenv("CAM_DBG") && r.time > 20.0f && r.time < 22.0f) p[0].cx = 1.0f;   /* gira la camara con la palanca C 2 s y la suelta */
             p[0].held = in.boost ? BTN_X : 0;
             if (mode == MODE_CHOQUES && pl->veh.boost > 0.5f) p[0].held |= BTN_X;
         }
@@ -71,6 +84,11 @@ static void sim_test(int trk, int mode, int car) {
                 if (act > suv_max) suv_max = act;
             }
             { int q; for (q = POLICE_BASE; q < ENT_MAX; q++) { if (r.ent[q].roadblock && r.ent[q].rb_t > 29.98f) rb++; if (r.ent[q].crashed && r.ent[q].crash_t < 0.02f && r.ent[q].crash_t > 0) pcrash++; } }
+        }
+        if (getenv("CAM_DBG") && f % 30 == 0) {
+            PlayerView *cv = &r.view[0];
+            float dx = cv->eye.x - pl->pos.x, dz = cv->eye.z - pl->pos.z;
+            printf("cam t=%.1f dist=%.1f alto=%.1f orb=%.2f vel=%.0f curva=%.3f\n", r.time, sqrtf(dx * dx + dz * dz), cv->eye.y - pl->pos.y, cv->orb, pl->veh.speed * 3.6f, tr.curv[track_locate(&tr, pl->pos, -1).idx]);
         }
         if (pl->veh.wall_impact > 3.0f && !pl->crashed) { walls++; if (getenv("MUROS_DBG")) {
             TrackPos tp = track_locate(&tr, pl->pos, -1); int q, qb = -1; float bd = 1e9f;
@@ -130,7 +148,7 @@ int main(int argc, char **argv) {
         int tk = atoi(argv[2]), f, q = 0, every = argc > 3 ? atoi(argv[3]) : 8, from = argc > 4 ? atoi(argv[4]) : 4;
         extern Race *pc_race(void);
         game_init();
-        game_debug_start_race(tk, 0, 1, 1, 2);
+        game_debug_start_race(tk, getenv("RMODO") ? atoi(getenv("RMODO")) : 0, 1, getenv("RAUTO") ? atoi(getenv("RAUTO")) : 1, 2);
         for (f = 0; f < 60 * 100; f++) {
             PadIn p[MAX_PLAYERS];
             Race *r = pc_race();
@@ -252,10 +270,14 @@ int main(int argc, char **argv) {
     if (argc > 1 && strcmp(argv[1], "gp") == 0) {
         /* Grand Prix completo por los menus reales: copa (arg 2), clase 0=C 1=B 2=A (arg 3), 1 vuelta por carrera */
         int copa = argc > 2 ? atoi(argv[2]) : 0, clase = argc > 3 ? atoi(argv[3]) : 0, k, f, carrera = 0;
+        int jug = argc > 4 ? atoi(argv[4]) : 1;
         char nm[32];
         game_init();
         game_frame(none, 1.0f / 60.0f);
         press(BTN_DOWN, 8); press(BTN_A, 10);                 /* titulo -> GRAND PRIX */
+        for (k = 1; k < jug; k++) press(BTN_DOWN, 8);           /* jugadores */
+        shot("gp_jugadores");
+        press(BTN_A, 10);
         for (k = 0; k < copa; k++) press(BTN_DOWN, 8);
         shot("gp_copas");
         press(BTN_A, 10);                                       /* copa */
@@ -264,7 +286,7 @@ int main(int argc, char **argv) {
         shot("gp_clase");
         press(BTN_A, 10);                                       /* clase */
         shot("gp_auto");
-        press(BTN_A, 10);                                       /* auto -> empieza */
+        for (k = 0; k < jug; k++) { if (k == 1) press_todos(BTN_RIGHT, 8); if (k == 1) shot("gp_auto_j2"); press_todos(BTN_A, 10); }   /* un auto por jugador, cada uno con su mando */
         g_dbg_autoplayer = 1;
         for (f = 0; f < 60 * 60 * 40 && game_state() != 14; f++) {
             game_frame(none, 1.0f / 60.0f);
@@ -352,7 +374,7 @@ int main(int argc, char **argv) {
         game_init();
         game_frame(none, 1.0f / 60.0f);
         press(0, 10); shot("g00_titulo");
-        press(BTN_DOWN, 2); press(BTN_A, 30);
+        press(BTN_DOWN, 2); press(BTN_DOWN, 2); press(BTN_A, 30);   /* titulo: CARRERA, GRAND PRIX, GARAGE */
         for (q = 0; q < 8; q++) press(BTN_RIGHT, 2);
         for (q = 8; q < CAR_COUNT; q++) {
             char nm[32];

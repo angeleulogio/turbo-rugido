@@ -138,7 +138,10 @@ void race_setup(Race *r, Track *tr, PhysMode mode, int nplayers, const int cars[
             Entity *e = &r->ent[RACERS + i];
             e->active = 1;
             e->is_traffic = 1;
-            e->car = i & 1;  /* 0 sedan, 1 furgoneta */
+            {   /* 0 sedan, 1 furgoneta, 2 coupe deportivo (clase A), 3 hatchback deportivo (clase B) */
+                static const int MEZCLA[10] = {0, 1, 0, 2, 3, 0, 1, 3, 0, 2};
+                e->car = MEZCLA[i % 10];
+            }
             e->paint = tcols[i % 6];
             e->lane = (i & 2) ? 3.6f : -3.6f;
             e->s = track_wrap_s(tr, 140.0f + i * tr->length / r->ntraffic + rng_range(&rg, -30, 30));
@@ -1203,8 +1206,13 @@ static void update_camera(Race *r, int p, float dt) {
         dir = v3(sinf(v->yaw + v->orb), 0, -cosf(v->yaw + v->orb));
         {
             float k = clampf(fabsf(v->orb) / 0.6f, 0, 1);   /* al girar, mira al auto en vez de adelante */
+            /* distancia fija detras del auto (el giro ya viene suavizado por v->yaw y v->orb);
+               antes la posicion se seguia con retraso y la camara se alejaba con la velocidad
+               y al soltar la palanca C despues de girarla */
             V3 want_eye = vadd(vsub(e->pos, vscale(dir, dist + k * 1.2f)), v3(0, hgt + k * 0.6f, 0));
-            v->eye = k > 0.05f ? want_eye : vlerp(v->eye, want_eye, fminf(1.0f, 12.0f * dt));
+            float ey = v->eye.y;
+            v->eye = want_eye;
+            if (fabsf(ey - want_eye.y) < 6.0f) v->eye.y = lerpf(ey, want_eye.y, fminf(1.0f, 10.0f * dt));   /* solo la altura se suaviza */
             v->eye.y = fmaxf(v->eye.y, e->pos.y + 1.4f);
             v->target = vadd(vadd(e->pos, vscale(dir, 4.0f * (1.0f - k))), v3(0, 1.1f, 0));
         }

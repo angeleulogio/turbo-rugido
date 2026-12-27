@@ -4,8 +4,8 @@
 
 #include "core.h"
 
-#define CAR_COUNT 45
-#define CAR_POLICE 44
+#define CAR_COUNT 49
+#define CAR_POLICE 48
 #define CAR_SUPERPOLICE CAR_COUNT   /* super patrulla: solo persigue a los autos clase A, no es seleccionable */  /* la patrulla (siempre la ultima): jugable y usada por la policia */
 
 typedef struct {
@@ -30,7 +30,8 @@ typedef struct {
 } CarSpec;
 
 extern const CarSpec CAR_SPECS[CAR_COUNT];
-extern const Col CAR_ALT_PAINTS[6];
+#define CAR_NALT 15   /* colores alternos de pintura (ademas de la original) */
+extern const Col CAR_ALT_PAINTS[CAR_NALT];
 
 /* genera la malla (coordenadas locales: x derecha, y arriba, -z adelante) */
 void car_build_mesh(Mesh *m, int shape, Col paint, Col accent);

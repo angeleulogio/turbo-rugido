@@ -8,7 +8,7 @@ static V3 raw[RAW_MAX];
 static int nraw;
 
 static const char *NAMES[TRACK_COUNT] = { "CIRCUITO OCHO", "FORTALEZA AZUL", "VALLE DEL TUNEL", "BURGOS", "MONTE FUJI", "CASTELLOLI", "SUPEROVALO", "COSTA ALTA", "PARQUE TUCAN",
-    "DESIERTO SONORA", "SELVA MAYA", "LOS VOLCANES", "CAMPOS DE AGAVE", "BAJA CALIFORNIA", "CUMBRES NEVADAS", "PARQUE FUNDIDORA", "VILLA OLIMPICA", "PARQUE ACUATICO", "EL SEMINARIO", "ISLA DEL SOL", "ESPINAZO", "CAMPOS DEL TREN", "BOSQUE DENSO", "SANTIAGO", "LAGO PESCADORES", "PARQUE LAGO", "RIO LA SILLA", "PLAZA PLUTARCO", "LAGO CANTERA", "SAN AGUSTIN", "EL JABALI", "LAGO FUNDIDORA", "CABO DE HORNOS", "NINOS HEROES", "SAN MIGUEL ALLENDE", "CIUDAD VIOLETA", "VALLE NEVADO", "COMPLEJO QUIMICO", "PATZCUARO", "CIUDAD DESIERTO", "CIRCUITO RETRO", "MORELIA", "PLANETA ESMERALDA", "COLINA NAVIDENA", "MONTANAS CAPSULA", "TOUGE MIYAGI", "ISLA DRAGON", "MIRADOR NOCTURNO" };
+    "DESIERTO SONORA", "SELVA MAYA", "LOS VOLCANES", "CAMPOS DE AGAVE", "BAJA CALIFORNIA", "CUMBRES NEVADAS", "PARQUE FUNDIDORA", "VILLA OLIMPICA", "PARQUE ACUATICO", "EL SEMINARIO", "ISLA DEL SOL", "ESPINAZO", "CAMPOS DEL TREN", "BOSQUE DENSO", "SANTIAGO", "LAGO PESCADORES", "PARQUE LAGO", "RIO LA SILLA", "PLAZA PLUTARCO", "LAGO CANTERA", "SAN AGUSTIN", "EL JABALI", "LAGO FUNDIDORA", "CABO DE HORNOS", "NINOS HEROES", "SAN MIGUEL ALLENDE", "CIUDAD VIOLETA", "VALLE NEVADO", "COMPLEJO QUIMICO", "PATZCUARO", "CIUDAD DESIERTO", "CIRCUITO RETRO", "MORELIA", "PLANETA ESMERALDA", "COLINA NAVIDENA", "MONTANAS CAPSULA", "TOUGE MIYAGI", "ISLA DRAGON", "MIRADOR NOCTURNO", "CUMBRES" };
 
 const char *track_name(int id) { return (id >= 0 && id < TRACK_COUNT) ? NAMES[id] : "?"; }
 
@@ -1952,6 +1952,141 @@ static const float NOCHE_CP[][3] = {
     {38, 553, 33.0},
     {54, 539, 33.5},
     {71, 524, 33.8}
+};
+
+/* Cumbres: el sendero de la placita, sacado del video de dos vueltas en bici (giro de la camara cuadro por cuadro) */
+static const float PLACITA_CP[][3] = {
+    {358, 54, 2.8},
+    {359, 32, 3.0},
+    {357, 10, 3.2},
+    {353, -12, 3.4},
+    {348, -33, 3.6},
+    {341, -54, 3.7},
+    {333, -75, 3.7},
+    {323, -95, 3.8},
+    {313, -114, 3.8},
+    {301, -133, 3.7},
+    {289, -152, 3.6},
+    {277, -170, 3.5},
+    {265, -189, 3.3},
+    {255, -209, 3.1},
+    {245, -229, 2.9},
+    {237, -249, 2.7},
+    {232, -271, 2.6},
+    {231, -293, 2.4},
+    {233, -315, 2.2},
+    {236, -337, 2.1},
+    {239, -359, 2.0},
+    {238, -381, 1.9},
+    {232, -402, 1.9},
+    {221, -421, 1.9},
+    {204, -435, 1.9},
+    {184, -445, 1.9},
+    {163, -452, 1.9},
+    {142, -458, 1.9},
+    {120, -461, 2.0},
+    {98, -463, 2.0},
+    {76, -464, 2.0},
+    {54, -464, 1.9},
+    {32, -462, 1.9},
+    {9, -460, 1.8},
+    {-13, -459, 1.7},
+    {-35, -461, 1.6},
+    {-56, -466, 1.4},
+    {-78, -470, 1.2},
+    {-100, -474, 1.1},
+    {-122, -478, 0.9},
+    {-143, -482, 0.7},
+    {-165, -484, 0.6},
+    {-188, -483, 0.4},
+    {-209, -479, 0.3},
+    {-229, -469, 0.3},
+    {-245, -454, 0.3},
+    {-258, -436, 0.3},
+    {-268, -416, 0.4},
+    {-275, -395, 0.5},
+    {-280, -374, 0.6},
+    {-283, -352, 0.8},
+    {-285, -330, 1.0},
+    {-287, -308, 1.3},
+    {-289, -286, 1.5},
+    {-290, -263, 1.8},
+    {-292, -241, 2.0},
+    {-294, -219, 2.2},
+    {-294, -197, 2.4},
+    {-293, -175, 2.6},
+    {-291, -153, 2.7},
+    {-285, -132, 2.8},
+    {-277, -111, 2.8},
+    {-268, -91, 2.9},
+    {-258, -71, 2.9},
+    {-248, -51, 2.8},
+    {-239, -31, 2.8},
+    {-232, -10, 2.7},
+    {-226, 11, 2.7},
+    {-221, 33, 2.6},
+    {-218, 55, 2.6},
+    {-214, 76, 2.6},
+    {-212, 98, 2.5},
+    {-211, 121, 2.6},
+    {-211, 143, 2.6},
+    {-211, 165, 2.7},
+    {-214, 187, 2.7},
+    {-218, 209, 2.8},
+    {-224, 230, 2.9},
+    {-231, 251, 3.0},
+    {-239, 271, 3.2},
+    {-247, 292, 3.2},
+    {-254, 313, 3.3},
+    {-261, 334, 3.3},
+    {-269, 355, 3.4},
+    {-277, 375, 3.3},
+    {-283, 397, 3.2},
+    {-288, 418, 3.1},
+    {-289, 440, 3.0},
+    {-286, 462, 2.8},
+    {-279, 483, 2.6},
+    {-271, 504, 2.3},
+    {-260, 523, 2.1},
+    {-245, 539, 1.8},
+    {-225, 550, 1.6},
+    {-204, 555, 1.3},
+    {-182, 557, 1.1},
+    {-160, 555, 0.9},
+    {-138, 549, 0.8},
+    {-118, 542, 0.7},
+    {-98, 532, 0.6},
+    {-79, 520, 0.5},
+    {-60, 508, 0.5},
+    {-41, 498, 0.6},
+    {-21, 488, 0.7},
+    {-1, 479, 0.7},
+    {19, 469, 0.9},
+    {39, 459, 1.0},
+    {58, 448, 1.1},
+    {76, 436, 1.2},
+    {95, 423, 1.3},
+    {113, 412, 1.4},
+    {133, 401, 1.5},
+    {153, 392, 1.5},
+    {174, 384, 1.5},
+    {194, 375, 1.5},
+    {214, 365, 1.5},
+    {232, 353, 1.5},
+    {249, 339, 1.4},
+    {264, 323, 1.4},
+    {277, 305, 1.3},
+    {288, 285, 1.3},
+    {297, 265, 1.3},
+    {306, 245, 1.3},
+    {314, 224, 1.4},
+    {323, 204, 1.4},
+    {332, 184, 1.6},
+    {339, 163, 1.7},
+    {345, 142, 1.9},
+    {350, 120, 2.1},
+    {353, 98, 2.3},
+    {357, 76, 2.5}
 };
 
 /* Cabo de Hornos: vuelta a la isla por encima de los acantilados, subiendo al cerro y bajando al mar (x, z, altura) */
@@ -11032,6 +11167,172 @@ static void scenery_noche(Track *tr) {
     }
 }
 
+/* ---------- Cumbres: la placita del video (parque de colonia con sendero, juegos y cancha) ---------- */
+
+/* arbolito joven con el tronco pintado de rojo abajo, como los del parque */
+static void arbolito_rojo(Mesh *m, V3 p, float s) {
+    Col rojo = col(200, 40, 36), tronco = col(110, 84, 60), hoja = col(84, 140, 64);
+    mesh_prism(m, p, 0.16f * s, 1.1f * s, 4, rojo, rojo);
+    mesh_prism(m, vadd(p, v3(0, 1.1f * s, 0)), 0.13f * s, 1.6f * s, 4, tronco, tronco);
+    mesh_cone(m, vadd(p, v3(0, 2.2f * s, 0)), 1.4f * s, 2.4f * s, 5, hoja);
+    mesh_cone(m, vadd(p, v3(0, 2.2f * s, 0)), 1.4f * s, -0.6f * s, 5, col_shade(hoja, 0.8f));
+}
+
+static void bote_basura(Mesh *m, V3 p) {
+    mesh_prism(m, p, 0.32f, 0.95f, 6, col(196, 34, 34), col(30, 30, 34));
+}
+
+static void banca(Mesh *m, V3 p, V3 f) {
+    V3 r = v3(-f.z, 0, f.x);
+    Col madera = col(120, 86, 56), metal = col(50, 50, 56);
+    mesh_obox(m, lp(p, r, f, -0.8f, 0, 0), r, f, 0.06f, 0.25f, 0.45f, metal, metal);
+    mesh_obox(m, lp(p, r, f, 0.8f, 0, 0), r, f, 0.06f, 0.25f, 0.45f, metal, metal);
+    mesh_obox(m, lp(p, r, f, 0, 0.45f, 0), r, f, 0.95f, 0.25f, 0.06f, madera, madera);
+    mesh_obox(m, lp(p, r, f, 0, 0.55f, -0.24f), r, f, 0.95f, 0.04f, 0.35f, madera, madera);
+}
+
+/* juegos infantiles: torre naranja con techo, resbaladilla azul y columpios */
+static void juegos_infantiles(Mesh *m, V3 c, V3 f) {
+    V3 r = v3(-f.z, 0, f.x);
+    Col naranja = col(236, 110, 30), rojo = col(210, 40, 36), azul = col(40, 110, 220), metal = col(70, 72, 80);
+    int k;
+    mesh_obox(m, lp(c, r, f, 0, 0, 0), r, f, 1.4f, 1.4f, 1.6f, naranja, naranja);   /* plataforma */
+    for (k = 0; k < 4; k++) mesh_obox(m, lp(c, r, f, (k & 1 ? 1.3f : -1.3f), 1.6f, (k & 2 ? 1.3f : -1.3f)), r, f, 0.1f, 0.1f, 1.6f, rojo, rojo);
+    mesh_obox(m, lp(c, r, f, 0, 3.2f, 0), r, f, 1.6f, 1.6f, 0.2f, rojo, rojo);   /* techo */
+    mesh_quad(m, lp(c, r, f, -0.5f, 1.6f, 1.4f), lp(c, r, f, 0.5f, 1.6f, 1.4f), lp(c, r, f, 0.5f, 0.1f, 4.2f), lp(c, r, f, -0.5f, 0.1f, 4.2f), azul);   /* resbaladilla */
+    mesh_obox(m, lp(c, r, f, 4.5f, 0, 0), r, f, 0.08f, 1.6f, 2.4f, metal, metal);   /* columpios */
+    mesh_obox(m, lp(c, r, f, 4.5f, 2.4f, 0), r, f, 0.08f, 1.6f, 0.08f, metal, metal);
+    mesh_obox(m, lp(c, r, f, 4.5f, 0.5f, -0.6f), r, f, 0.25f, 0.2f, 0.05f, azul, azul);
+    mesh_obox(m, lp(c, r, f, 4.5f, 0.5f, 0.6f), r, f, 0.25f, 0.2f, 0.05f, naranja, naranja);
+}
+
+/* cancha con malla verde alrededor y postes de luz altos */
+static void cancha_malla(Mesh *m, V3 c, V3 f, float hw, float hl) {
+    V3 r = v3(-f.z, 0, f.x);
+    Col malla = col(40, 120, 80), poste = col(60, 64, 70);
+    int k;
+    cancha(m, c, f, hw, hl, col(150, 150, 146), col(240, 240, 236));
+    for (k = 0; k < 4; k++) {
+        float sx = (k & 1) ? 1.0f : -1.0f, sz = (k & 2) ? 1.0f : -1.0f;
+        V3 a = lp(c, r, f, sx * hw, 0, -hl * sz), b = lp(c, r, f, sx * hw, 0, hl * sz);
+        if (k >= 2) { a = lp(c, r, f, -hw, 0, sz * hl); b = lp(c, r, f, hw, 0, sz * hl); }
+        mesh_quad_flat(m, a, b, vadd(b, v3(0, 4.0f, 0)), vadd(a, v3(0, 4.0f, 0)), malla);
+        mesh_prism(m, lp(c, r, f, sx * (hw + 0.5f), 0, sz * (hl + 0.5f)), 0.15f, 11.0f, 4, poste, poste);
+        mesh_box(m, vadd(lp(c, r, f, sx * (hw + 0.5f), 0, sz * (hl + 0.5f)), v3(-0.6f, 11.0f, -0.6f)), vadd(lp(c, r, f, sx * (hw + 0.5f), 0, sz * (hl + 0.5f)), v3(0.6f, 11.6f, 0.6f)), col(230, 230, 220), poste);
+    }
+}
+
+static void auto_estacionado(Mesh *m, V3 p, V3 f, Col c) {
+    V3 r = v3(-f.z, 0, f.x);
+    mesh_obox(m, p, r, f, 0.9f, 2.2f, 0.75f, c, c);
+    mesh_obox(m, lp(p, r, f, 0, 0.75f, 0.2f), r, f, 0.8f, 1.2f, 0.55f, col(60, 70, 84), col_shade(c, 1.05f));
+    mesh_obox(m, lp(p, r, f, 0, 0.0f, 0), r, f, 0.95f, 2.0f, 0.3f, col(20, 20, 22), col(20, 20, 22));
+}
+
+static void scenery_placita(Track *tr) {
+    Rng rg = {4801};
+    int i, k, t;
+    float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f, mg = 75.0f;
+    for (i = 0; i < tr->n; i++) {
+        x0 = fminf(x0, tr->p[i].x); x1 = fmaxf(x1, tr->p[i].x);
+        z0 = fminf(z0, tr->p[i].z); z1 = fmaxf(z1, tr->p[i].z);
+    }
+    x0 -= mg; x1 += mg; z0 -= mg; z1 += mg;
+    /* cercas de postes de madera a lo largo de tramos del sendero */
+    for (i = 0; i < tr->n; i += 3) {
+        int tramo = (i * 7 / tr->n) & 1, sd = ((i * 5 / tr->n) & 1) ? 1 : -1;
+        V3 q;
+        if (!tramo) continue;
+        q = at(tr, i, sd * (tr->wall + 2.0f), 0);
+        if (min_dist_xz(tr, q, NULL) < tr->wall + 1.0f) continue;
+        mesh_prism(chunk_mesh(tr, i), vadd(q, v3(0, -0.1f, 0)), 0.14f, 0.9f, 4, col(96, 70, 48), col(110, 82, 56));
+    }
+    /* calle alrededor de la placita, con autos estacionados y casas enfrente */
+    {
+        static const Col AUTOS[6] = {{240, 240, 240, 255}, {180, 182, 188, 255}, {40, 40, 46, 255}, {200, 30, 34, 255}, {120, 124, 132, 255}, {30, 60, 120, 255}};
+        Mesh *m = &tr->world;
+        float y = -0.05f, w = 9.0f;
+        V3 A = v3(x0, y, z0), B = v3(x1, y, z0), C = v3(x1, y, z1), D = v3(x0, y, z1);
+        Col asf = col(84, 84, 88), banq = col(196, 192, 184);
+        mesh_quad_flat(m, v3(A.x - w, y, A.z - w), v3(B.x + w, y, B.z - w), v3(B.x + w, y, B.z), v3(A.x - w, y, A.z), asf);
+        mesh_quad_flat(m, v3(D.x - w, y, D.z), v3(C.x + w, y, C.z), v3(C.x + w, y, C.z + w), v3(D.x - w, y, D.z + w), asf);
+        mesh_quad_flat(m, v3(A.x - w, y, A.z), v3(A.x, y, A.z), v3(D.x, y, D.z), v3(D.x - w, y, D.z), asf);
+        mesh_quad_flat(m, v3(B.x, y, B.z), v3(B.x + w, y, B.z), v3(C.x + w, y, C.z), v3(C.x, y, C.z), asf);
+        mesh_quad_flat(m, v3(A.x, y + 0.02f, A.z), v3(B.x, y + 0.02f, B.z), v3(B.x, y + 0.02f, B.z + 2.5f), v3(A.x, y + 0.02f, A.z + 2.5f), banq);   /* banqueta del parque */
+        mesh_quad_flat(m, v3(D.x, y + 0.02f, D.z - 2.5f), v3(C.x, y + 0.02f, C.z - 2.5f), v3(C.x, y + 0.02f, C.z), v3(D.x, y + 0.02f, D.z), banq);
+        /* autos estacionados del lado del parque */
+        for (t = 0, k = 0; t < 400 && k < 70; t++) {
+            int lado = rng_u(&rg) % 4;
+            float u = rng_range(&rg, 0.05f, 0.95f);
+            V3 p, f;
+            if (rng_u(&rg) % 3 == 0) continue;
+            if (lado == 0) { p = v3(lerpf(x0, x1, u), 0, z0 - 1.8f); f = v3(1, 0, 0); }
+            else if (lado == 1) { p = v3(lerpf(x0, x1, u), 0, z1 + 1.8f); f = v3(1, 0, 0); }
+            else if (lado == 2) { p = v3(x0 - 1.8f, 0, lerpf(z0, z1, u)); f = v3(0, 0, 1); }
+            else { p = v3(x1 + 1.8f, 0, lerpf(z0, z1, u)); f = v3(0, 0, 1); }
+            auto_estacionado(m, p, f, AUTOS[k % 6]);
+            k++;
+        }
+        /* casas de la colonia enfrente, a los cuatro lados */
+        for (k = 0; k < 4; k++) {
+            float L = (k < 2) ? (x1 - x0) : (z1 - z0), u;
+            for (u = 8; u < L - 8; u += rng_range(&rg, 15, 20)) {
+                V3 c, f;
+                if (k == 0) { c = v3(x0 + u, 0, z0 - w - 12); f = v3(0, 0, 1); }
+                else if (k == 1) { c = v3(x0 + u, 0, z1 + w + 12); f = v3(0, 0, -1); }
+                else if (k == 2) { c = v3(x0 - w - 12, 0, z0 + u); f = v3(1, 0, 0); }
+                else { c = v3(x1 + w + 12, 0, z0 + u); f = v3(-1, 0, 0); }
+                casa(m, &rg, c, f);
+            }
+        }
+    }
+    /* juegos infantiles y cancha con malla dentro del parque, donde haya espacio */
+    for (k = 0; k < 3; k++) {
+        for (t = 0; t < 600; t++) {
+            V3 q = v3(rng_range(&rg, x0 + 30, x1 - 30), 0, rng_range(&rg, z0 + 30, z1 - 30));
+            float need = k == 2 ? 30.0f : 12.0f;
+            V3 f = (rng_u(&rg) & 1) ? v3(1, 0, 0) : v3(0, 0, 1);
+            if (min_dist_xz(tr, q, NULL) < tr->wall + need + 6.0f) continue;
+            q.y = suelo_y(tr, q.x, q.z) - 0.05f;
+            if (k < 2) juegos_infantiles(near_chunk(tr, q), q, f);
+            else cancha_malla(near_chunk(tr, q), q, f, 14.0f, 24.0f);
+            break;
+        }
+    }
+    /* banquetas de concreto que cruzan el pasto (sin tocar el sendero) */
+    for (k = 0; k < 6; k++) {
+        V3 a = v3(rng_range(&rg, x0, x1), 0, z0), b = v3(a.x + rng_range(&rg, -60, 60), 0, z0 + 60);
+        if (k & 1) { a = v3(x0, 0, rng_range(&rg, z0, z1)); b = v3(x0 + 60, 0, a.z + rng_range(&rg, -40, 40)); }
+        if (min_dist_xz(tr, a, NULL) < tr->wall + 6 || min_dist_xz(tr, b, NULL) < tr->wall + 6 || min_dist_xz(tr, vlerp(a, b, 0.5f), NULL) < tr->wall + 6) continue;
+        {
+            V3 d = vnorm(vsub(b, a)), r = v3(-d.z * 1.2f, 0, d.x * 1.2f);
+            mesh_quad_flat(&tr->world, vadd(a, vadd(r, v3(0, 0.03f, 0))), vadd(b, vadd(r, v3(0, 0.03f, 0))), vadd(b, vadd(vscale(r, -1), v3(0, 0.03f, 0))), vadd(a, vadd(vscale(r, -1), v3(0, 0.03f, 0))), col(200, 196, 188));
+        }
+    }
+    lamp_posts(tr, 16);
+    /* botes rojos y bancas junto al sendero */
+    for (i = 0; i < tr->n; i += 23) {
+        int sd = (i / 23) & 1 ? 1 : -1;
+        V3 q = at(tr, i, sd * (tr->wall + 3.5f), 0), f = vscale(tr->r[i], (float)-sd);
+        if (min_dist_xz(tr, q, NULL) < tr->wall + 2.5f) continue;
+        q.y = suelo_y(tr, q.x, q.z) - 0.05f;
+        if ((i / 23) % 3 == 0) bote_basura(chunk_mesh(tr, i), q);
+        else banca(chunk_mesh(tr, i), q, f);
+    }
+    /* arbolitos de tronco rojo, arboles grandes y agaves */
+    for (t = 0, k = 0; t < 20000 && k < 720; t++) {
+        V3 q = v3(rng_range(&rg, x0 + 4, x1 - 4), 0, rng_range(&rg, z0 + 4, z1 - 4));
+        float d = min_dist_xz(tr, q, NULL), r = rng_range(&rg, 0, 1);
+        if (d < tr->wall + 2.5f) continue;
+        if (d > tr->wall + 45.0f && rng_range(&rg, 0, 1) < 0.5f) continue;   /* mas arboles cerca del sendero */
+        q.y = suelo_y(tr, q.x, q.z) - 0.1f;
+        if (r < 0.6f) arbolito_rojo(near_chunk(tr, q), q, rng_range(&rg, 0.9f, 1.4f));
+        else if (r < 0.9f) tree_round(near_chunk(tr, q), q, rng_range(&rg, 1.0f, 1.6f));
+        else agave(near_chunk(tr, q), q, rng_range(&rg, 0.8f, 1.3f));
+        k++;
+    }
+}
+
 /* ---------- construccion principal ---------- */
 
 void track_build_centerline(Track *tr, int id) {
@@ -11087,6 +11388,7 @@ void track_build_centerline(Track *tr, int id) {
     case TRACK_SUGO: raw_from_controls(SUGO_CP, sizeof(SUGO_CP) / sizeof(SUGO_CP[0])); tr->hw = 7.5f; break;
     case TRACK_DRAGON: raw_from_controls(DRAGON_CP, sizeof(DRAGON_CP) / sizeof(DRAGON_CP[0])); tr->hw = 8.0f; break;
     case TRACK_NOCHE: raw_from_controls(NOCHE_CP, sizeof(NOCHE_CP) / sizeof(NOCHE_CP[0])); tr->hw = 7.5f; break;
+    case TRACK_PLACITA: raw_from_controls(PLACITA_CP, sizeof(PLACITA_CP) / sizeof(PLACITA_CP[0])); tr->hw = 7.0f; break;   /* sendero angosto */
     default: raw_from_controls(VALLE_CP, sizeof(VALLE_CP) / sizeof(VALLE_CP[0])); tr->hw = 7.5f; break;
     }
     tr->wall = tr->hw + 1.7f;
@@ -11421,6 +11723,19 @@ void track_build(Track *tr, int id) {
         anillo_lejano(tr, SMA_LEJOS - 0.1f, col(180, 160, 124), col(132, 126, 104));
         scenery_sma(tr);
         tr->fog_start = 700.0f; tr->fog_end = 3000.0f; tr->zfar = 3600.0f;
+        break;
+    case TRACK_PLACITA:
+        /* la placita de Cumbres: dia nublado, sendero de asfalto viejo entre pasto y arbolitos */
+        grass = col(120, 150, 80);
+        tr->curb_a = col(150, 150, 146); tr->curb_b = col(120, 150, 80);
+        tr->sky_top = col(170, 178, 188); tr->sky_horizon = col(214, 218, 222); tr->fog = col(208, 212, 216);
+        g_asf_on = 1; g_asf_a = col(112, 112, 114); g_asf_b = col(120, 120, 122);
+        build_road(tr, col(74, 112, 58), col(62, 98, 50), grass);   /* orillas de arbustos */
+        g_asf_on = 0;
+        build_world(tr, col(124, 150, 82), col(134, 150, 90), col(96, 104, 112));
+        scenery_placita(tr);
+        add_cerros_mty(tr);
+        tr->fog_start = 700.0f; tr->fog_end = 3400.0f; tr->zfar = 4200.0f;
         break;
     case TRACK_NOCHE:
         /* ciudad de noche en el cerro: muros de concreto, puente atirantado y torres con luces */
